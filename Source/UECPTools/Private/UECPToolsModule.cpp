@@ -124,6 +124,7 @@ static void RegisterCoreToolMetadata(IUECPToolDispatcher& Dispatcher)
 		Meta(TEXT("reimport_asset"),          TEXT("Reimport an asset from its source file."), TEXT("asset_path"));
 		Meta(TEXT("compile_blueprint"),       TEXT("Compile a Blueprint (alias compile)."), TEXT("blueprint_path"));
 		Meta(TEXT("compile"),                 TEXT("Alias of compile_blueprint."), TEXT("blueprint_path"));
+		Meta(TEXT("refresh_blueprint_nodes"), TEXT("Refresh All Nodes: reconstruct every node so it picks up changed function/struct/event signatures (fixes \"pin no longer exists\" errors), then compile and report."), TEXT("blueprint_path"));
 		Meta(TEXT("validate_blueprint"),      TEXT("Validate a Blueprint, surfacing compile errors."), TEXT("blueprint_path"));
 		Meta(TEXT("get_level_blueprint"),     TEXT("Get the persistent level's Level Blueprint path."), TEXT(""));
 		Meta(TEXT("save_asset"),              TEXT("Save one asset (alias save/save_assets; accepts batch)."), TEXT("asset_path"));
@@ -449,6 +450,7 @@ void FUECPToolsModule::StartupModule()
 	REGISTER_TOOL("get_asset_manager_summary", AssetManagementTools::HandleGetAssetManagerSummaryFromArgs);
 	REGISTER_TOOL("reimport_asset", AssetManagementTools::HandleReimportAssetFromArgs);
 	REGISTER_TOOL("compile_blueprint", AssetManagementTools::HandleCompileBlueprintFromArgs);
+	REGISTER_TOOL("refresh_blueprint_nodes", AssetManagementTools::HandleRefreshBlueprintNodesFromArgs);
 	REGISTER_TOOL("compile", AssetManagementTools::HandleCompileBlueprintFromArgs);
 	REGISTER_TOOL("validate_blueprint", AssetManagementTools::HandleValidateBlueprintFromArgs);
 	REGISTER_TOOL("get_level_blueprint", AssetManagementTools::HandleGetLevelBlueprintFromArgs);

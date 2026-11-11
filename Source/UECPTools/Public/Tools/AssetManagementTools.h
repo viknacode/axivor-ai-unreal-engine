@@ -61,6 +61,7 @@ namespace AssetManagementTools
 	UECPTOOLS_API void HandleCreateMacroLibraryFromArgs(const TSharedPtr<FJsonObject>& Args, FString& OutJsonString, FString& OutError);
 	UECPTOOLS_API void HandleGetLevelBlueprintFromArgs(const TSharedPtr<FJsonObject>& Args, FString& OutJsonString, FString& OutError);
 	UECPTOOLS_API void HandleCompileBlueprintFromArgs(const TSharedPtr<FJsonObject>& Args, FString& OutJsonString, FString& OutError);
+	UECPTOOLS_API void HandleRefreshBlueprintNodesFromArgs(const TSharedPtr<FJsonObject>& Args, FString& OutJsonString, FString& OutError);
 	UECPTOOLS_API void HandleSetClassDefaultFromArgs(const TSharedPtr<FJsonObject>& Args, FString& OutJsonString, FString& OutError);
 
 	UECPTOOLS_API void HandleCreateLevelFromArgs(const TSharedPtr<FJsonObject>& Args, FString& OutJsonString, FString& OutError);

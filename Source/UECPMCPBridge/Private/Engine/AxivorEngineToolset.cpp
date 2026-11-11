@@ -329,13 +329,28 @@ namespace UECPEngineToolset
 			FModuleManager::Get().OnModulesChanged().Remove(GModulesChangedHandle);
 			GModulesChangedHandle.Reset();
 		}
-		if (FToolsetRegistry* Registry = FToolsetRegistry::Get())
+		// At editor exit the ToolsetRegistry module can be torn down before this one, and
+		// FToolsetRegistry::Get() then hands back a dangling pointer (access violation in
+		// ShutdownModule, seen on UE 5.9). Only talk to the registry while its module is live
+		// and the engine is not exiting; otherwise the registry is going away with the process.
+		const bool bRegistryAlive = !IsEngineExitRequested()
+			&& FModuleManager::Get().IsModuleLoaded(TEXT("ToolsetRegistry"));
+		if (bRegistryAlive)
 		{
-			if (GInstructionsHandle.IsValid()) Registry->OnGatherInstructions().Remove(GInstructionsHandle);
-			if (GToolset.IsValid()) Registry->UnregisterToolset(GToolset);
+			if (FToolsetRegistry* Registry = FToolsetRegistry::Get())
+			{
+				if (GInstructionsHandle.IsValid()) Registry->OnGatherInstructions().Remove(GInstructionsHandle);
+				if (GToolset.IsValid()) Registry->UnregisterToolset(GToolset);
+			}
+			GToolset.Reset();
+		}
+		else if (GToolset.IsValid())
+		{
+			// The registry may still hold a reference; leak ours rather than run the toolset's
+			// destructor against a registry that is being destroyed.
+			new TSharedPtr<FAxivorEngineToolset>(MoveTemp(GToolset));
 		}
 		GInstructionsHandle.Reset();
-		GToolset.Reset();
 	}
 
 	bool IsRegistered()

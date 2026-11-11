@@ -1028,6 +1028,80 @@ void HandleCompileBlueprint(const FString& BpPath, FString& OutJsonString, FStri
 	Res->SetArrayField(TEXT("errors"), ErrorMessages);
 	Res->SetArrayField(TEXT("warnings"), WarningMessages);
 
+	// Root causes + regression tracking. Agents used to "fix" these errors by clearing and
+	// rebuilding graphs, which only multiplied them (3 -> 5 -> 8 -> 17 -> 40 on one Blueprint).
+	{
+		struct FRootCause { const TCHAR* Needle; const TCHAR* Kind; const TCHAR* Advice; };
+		static const FRootCause Causes[] = {
+			// Order matters: the first match wins. Pins on a "Bad cast node" are a consequence of a
+			// deleted class, not stale nodes — refreshing does not fix them (seen 32 -> 32).
+			{ TEXT("Bad cast node"), TEXT("deleted_class_reference"),
+			  TEXT("A cast targets a class that no longer exists, so its output pins vanished. Migrate/restore that class or retarget the cast; refresh_blueprint_nodes cannot fix this.") },
+			{ TEXT("missing or NULL parent class"), TEXT("missing_parent_class"),
+			  TEXT("The parent class does not exist in this project. reparent_blueprint to an existing class, or migrate the missing parent asset. Graph edits cannot fix this.") },
+			{ TEXT("was the class deleted"), TEXT("deleted_class_reference"),
+			  TEXT("A cast or reference targets a class that no longer exists (typical for assets copied from another project). Migrate/restore that class or point the node at an existing one. Do not clear or rebuild the graph.") },
+			{ TEXT("Failed to find class for pin"), TEXT("deleted_class_reference"),
+			  TEXT("A pin's class no longer exists. Migrate/restore the class or retype the variable/pin to an existing class.") },
+			{ TEXT("no longer exists on node"), TEXT("stale_pins"),
+			  TEXT("Nodes still reference pins whose function/struct/event signature changed. Run refresh_blueprint_nodes(blueprint_path) first; then reconnect what is still broken. Do not delete whole functions.") },
+			{ TEXT("is not compatible with"), TEXT("type_mismatch"),
+			  TEXT("A connection mixes incompatible types, usually because a variable, cast or signature it depends on changed. Fix the type at its source instead of rebuilding the graph.") },
+		};
+		TMap<FString, int32> KindCounts;
+		TMap<FString, FString> KindAdvice;
+		for (const TSharedPtr<FJsonValue>& V : ErrorMessages)
+		{
+			FString Text;
+			if (!V.IsValid() || !V->TryGetString(Text)) continue;
+			for (const FRootCause& C : Causes)
+			{
+				if (Text.Contains(C.Needle))
+				{
+					KindCounts.FindOrAdd(C.Kind)++;
+					KindAdvice.FindOrAdd(C.Kind) = C.Advice;
+					break;
+				}
+			}
+		}
+		if (KindCounts.Num() > 0)
+		{
+			TArray<TSharedPtr<FJsonValue>> RootCauses;
+			for (const TPair<FString, int32>& KV : KindCounts)
+			{
+				TSharedPtr<FJsonObject> O = MakeShared<FJsonObject>();
+				O->SetStringField(TEXT("kind"), KV.Key);
+				O->SetNumberField(TEXT("errors"), KV.Value);
+				O->SetStringField(TEXT("advice"), KindAdvice[KV.Key]);
+				RootCauses.Add(MakeShared<FJsonValueObject>(O));
+			}
+			Res->SetArrayField(TEXT("root_causes"), RootCauses);
+			Res->SetStringField(TEXT("next_step"),
+				TEXT("Fix the root causes above in order (missing classes first, then refresh_blueprint_nodes, then individual connections). Never clear_blueprint_graph or delete functions to make these errors go away."));
+		}
+
+		// Compares with the previous compile of the same Blueprint in this editor session.
+		static TMap<FString, int32> LastErrorCount;
+		const FString Key = BP->GetPathName();
+		if (const int32* Prev = LastErrorCount.Find(Key))
+		{
+			if (Results.NumErrors > *Prev)
+			{
+				TSharedPtr<FJsonObject> Reg = MakeShared<FJsonObject>();
+				Reg->SetNumberField(TEXT("previous_error_count"), *Prev);
+				Reg->SetNumberField(TEXT("error_count"), Results.NumErrors);
+				Reg->SetStringField(TEXT("advice"),
+					TEXT("Your edits since the last compile made this Blueprint WORSE. Stop editing it: undo the last change (undo_last_clear after a clear, or engine_sandbox discard if a sandbox is active), then fix the root cause instead of adding more changes."));
+				Res->SetObjectField(TEXT("regression"), Reg);
+			}
+			else if (Results.NumErrors < *Prev)
+			{
+				Res->SetNumberField(TEXT("previous_error_count"), *Prev);
+			}
+		}
+		LastErrorCount.Add(Key, Results.NumErrors);
+	}
+
 	if (PrecompilePrunedNodes.Num() > 0)
 	{
 		Res->SetArrayField(TEXT("precompile_pruned_nodes"), PrecompilePrunedNodes);
@@ -2232,6 +2306,32 @@ void HandleCreateMacroLibraryFromArgs(const TSharedPtr<FJsonObject>& Args, FStri
 void HandleGetLevelBlueprintFromArgs(const TSharedPtr<FJsonObject>& , FString& OutJsonString, FString& OutError)
 {
 	HandleGetLevelBlueprint(OutJsonString, OutError);
+}
+
+// Reconstructs every node of a Blueprint (the editor's "Refresh All Nodes") so nodes pick up
+// changed function/struct/event signatures, then compiles and returns the compile report.
+void HandleRefreshBlueprintNodesFromArgs(const TSharedPtr<FJsonObject>& Args, FString& OutJsonString, FString& OutError)
+{
+	FString BpPath;
+	if (!Args.IsValid() || !Args->TryGetStringField(TEXT("blueprint_path"), BpPath) || BpPath.IsEmpty())
+	{
+		OutError = TEXT("refresh_blueprint_nodes: 'blueprint_path' is required.");
+		return;
+	}
+	UBlueprint* BP = Cast<UBlueprint>(UEditorAssetLibrary::LoadAsset(BpPath));
+	if (!BP)
+	{
+		OutError = FString::Printf(TEXT("Could not load Blueprint at: %s"), *BpPath);
+		return;
+	}
+	if (!BP->ParentClass)
+	{
+		OutError = FString::Printf(TEXT("'%s' has no parent class; reparent it before refreshing nodes."), *BpPath);
+		return;
+	}
+	FBlueprintEditorUtils::RefreshAllNodes(BP);
+	FBlueprintEditorUtils::MarkBlueprintAsModified(BP);
+	HandleCompileBlueprint(BpPath, OutJsonString, OutError);
 }
 
 void HandleCompileBlueprintFromArgs(const TSharedPtr<FJsonObject>& Args, FString& OutJsonString, FString& OutError)

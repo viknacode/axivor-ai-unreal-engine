@@ -24,6 +24,8 @@
 #include "HAL/PlatformProcess.h"
 #include "Misc/ConfigCacheIni.h"
 #include "Serialization/JsonSerializer.h"
+#include "Misc/ScopeLock.h"
+#include "HAL/PlatformTime.h"
 
 namespace
 {
@@ -37,6 +39,40 @@ struct FUECPConfirmOutcome
 	bool    bAutoDecided = false;
 	FString Reason;
 };
+
+// Auto Edit: once a destructive tool was approved in a chat (by the user, or automatically
+// because nobody answered and the policy proceeds anyway), don't stall the agent on the same
+// prompt again for a while. One session had 46 unanswered prompts at 25 s each (~19 min of
+// pure waiting). [BpGeneratorUltimate] ConfirmRememberMinutes (default 15, 0 disables).
+namespace UECPConfirmMemory
+{
+	static FCriticalSection Lock;
+	static TMap<FString, double> ApprovedUntil;
+
+	static double RememberSeconds()
+	{
+		int32 Minutes = 15;
+		GConfig->GetInt(TEXT("BpGeneratorUltimate"), TEXT("ConfirmRememberMinutes"), Minutes, FSettingsManager::GetGlobalConfigPath());
+		return FMath::Clamp(Minutes, 0, 24 * 60) * 60.0;
+	}
+
+	static FString Key(const FString& ChatId, const FString& Tool) { return ChatId + TEXT("|") + Tool; }
+
+	static bool IsApproved(const FString& ChatId, const FString& Tool)
+	{
+		FScopeLock Guard(&Lock);
+		const double* Until = ApprovedUntil.Find(Key(ChatId, Tool));
+		return Until && *Until > FPlatformTime::Seconds();
+	}
+
+	static void Remember(const FString& ChatId, const FString& Tool)
+	{
+		const double Secs = RememberSeconds();
+		if (Secs <= 0.0) return;
+		FScopeLock Guard(&Lock);
+		ApprovedUntil.Add(Key(ChatId, Tool), FPlatformTime::Seconds() + Secs);
+	}
+}
 
 FUECPConfirmOutcome AskConfirmWithPolicy(const FString& CommandType, const FString& ArgsPreview, bool bAllowAutoProceed)
 {
@@ -245,7 +281,18 @@ FMcpPipelineResponse FRequestPipeline::Process(const FMcpPipelineRequest& Reques
 			if (ArgsPreview.Len() > 200) ArgsPreview = ArgsPreview.Left(200) + TEXT("...");
 
 			using EConfirmDecision = IUECPNotificationService::EConfirmDecision;
-			const FUECPConfirmOutcome Outcome = AskConfirmWithPolicy(CommandType, ArgsPreview,  true);
+			FUECPConfirmOutcome Outcome;
+			if (UECPConfirmMemory::IsApproved(Request.CallerChatId, CommandType))
+			{
+				Outcome.Decision = EConfirmDecision::Proceed;
+				UE_LOG(LogMCPTool, Log, TEXT("[confirm] '%s' already approved in this chat — not asking again"), *CommandType);
+			}
+			else
+			{
+				Outcome = AskConfirmWithPolicy(CommandType, ArgsPreview,  true);
+				if (Outcome.Decision == EConfirmDecision::Proceed)
+					UECPConfirmMemory::Remember(Request.CallerChatId, CommandType);
+			}
 
 			if (Outcome.Decision != EConfirmDecision::Proceed)
 			{
@@ -321,9 +368,14 @@ FMcpPipelineResponse FRequestPipeline::Process(const FMcpPipelineRequest& Reques
 	const bool bSkipLicenseValidation = IsLicenseSkipTool(CommandType);
 	if (!TryDispatch(CommandType, JsonObject, Response.Body))
 	{
-		Response.Body = FString::Printf(
-			TEXT("{\"success\":false, \"error\":\"Unknown command type: %s\"}"),
-			*CommandType);
+		// Most often an umbrella called without `action` (e.g. blueprint(...) with no action).
+		Response.Body = UECPToolDispatch::IsUmbrellaName(FName(*CommandType))
+			? FString::Printf(
+				TEXT("{\"success\":false, \"error\":\"'%s' is a tool category: pass action='<action>' (e.g. %s(action='compile_blueprint', ...)). Use search_tools(query='...') or get_tool_docs(category='%s') to find the action.\"}"),
+				*CommandType, *CommandType, *CommandType)
+			: FString::Printf(
+				TEXT("{\"success\":false, \"error\":\"Unknown command type: %s. Use search_tools(query='<english intent>') to find the right action.\"}"),
+				*CommandType);
 	}
 
 	if (!CommandType.IsEmpty() && !CommandType.Equals(TEXT("ping")))
