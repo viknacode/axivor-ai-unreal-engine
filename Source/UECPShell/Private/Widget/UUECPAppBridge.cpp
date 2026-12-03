@@ -2136,11 +2136,24 @@ void UUECPAppBridge::SubscribeToCrewEvents()
 		if (UUECPAppBridge* B = WeakSelf.Get()) B->PushCrewState();
 	});
 
+	// Sub-agents dock: workers spawned by an agent from its chat.
+	Crew.OnSubAgentsChanged().AddLambda([WeakSelf]()
+	{
+		if (UUECPAppBridge* B = WeakSelf.Get()) B->PushSubAgents();
+	});
+
 	IUECPCoreModule::Get().GetExtensionService().OnExtensionStateChanged()
 		.AddLambda([WeakSelf](FName)
 	{
 		if (UUECPAppBridge* B = WeakSelf.Get()) B->CrewListAllTools();
 	});
+}
+
+void UUECPAppBridge::PushSubAgents()
+{
+	if (!IUECPCoreModule::IsAvailable()) return;
+	const FString Json = IUECPCoreModule::Get().GetCrewService().GetSubAgentsStateJson();
+	ExecJs(FString::Printf(TEXT("if(typeof onSubAgents==='function')onSubAgents('%s')"), *EscapeJsonForJsString(Json)));
 }
 
 void UUECPAppBridge::PushCrewState()

@@ -9,6 +9,7 @@
 // reflection, so nothing here hard-links experimental plugins beyond ToolsetRegistry.
 
 #include "UECPUE59ExtModule.h"
+#include "UECPUE59Studio.h"
 
 #include "UECPCoreModule.h"
 #include "Services/IUECPToolDispatcher.h"
@@ -89,6 +90,12 @@ namespace
 			{ TEXT("animgen"),
 			  TEXT("AI animation generation: AnimGen for UAF, offline generated animations in Sequencer, Kimodo model."),
 			  { TEXT("UAFAnimGen"), TEXT("AnimGenOffline"), TEXT("Kimodo") } },
+			{ TEXT("ai_animation"),
+			  TEXT("Kimodo text-to-motion in Sequencer (AnimGen Offline). Downloads PyTorch (~5 GB) on the next start; prefer animgen_setup, which also tunes the settings."),
+			  { TEXT("Kimodo"), TEXT("AnimGenOffline"), TEXT("PythonMLPackages") } },
+			{ TEXT("uaf"),
+			  TEXT("Unreal Animation Framework runtime (experimental): node-based animation runtime with the Anim Tree editor, plus its Chooser, Pose Search, State Tree, Mirroring and Warping integrations."),
+			  { TEXT("UAF"), TEXT("UAFAnimGraph"), TEXT("UAFAnimNode"), TEXT("UAFChooser"), TEXT("UAFPoseSearch"), TEXT("UAFStateTree"), TEXT("UAFMirroring"), TEXT("UAFWarping"), TEXT("UAFDefaultNotifies") } },
 			{ TEXT("metahuman_agents"),
 			  TEXT("MetaHuman toolsets (Animator, calibration, depth generation, Capture Manager)."),
 			  { TEXT("ToolsetRegistry"), TEXT("AllMetaHumanToolsets") } },
@@ -195,7 +202,7 @@ namespace
 		if (Args.IsValid() && Args->TryGetArrayField(TEXT("plugins"), Arr) && Arr)
 			for (const TSharedPtr<FJsonValue>& V : *Arr) { FString S; if (V.IsValid() && V->TryGetString(S)) Names.AddUnique(S); }
 		if (Names.IsEmpty())
-			return Fail(TEXT("Provide preset (agents | blueprint_dsl | debug_perf | ui | canvas | animgen | metahuman_agents) and/or plugins[]."));
+			return Fail(TEXT("Provide preset (agents | blueprint_dsl | debug_perf | ui | canvas | animgen | ai_animation | uaf | metahuman_agents) and/or plugins[]."));
 
 		const bool bEnable = ArgBool(Args, TEXT("enable"), true);
 		TArray<TSharedPtr<FJsonValue>> Results;
@@ -326,7 +333,7 @@ void FUECPUE59ExtModule::StartupModule()
 		const auto Meta = [&D, &U](const TCHAR* Action, const TCHAR* Summary, const TCHAR* Params)
 		{ D.RegisterToolMetadata({ FName(Action), U, FString(Summary), FString(Params) }); };
 		Meta(TEXT("ue59_feature_status"), TEXT("UE 5.9 agentic stack status: which agent plugins/toolsets are enabled per preset (agents, blueprint_dsl, debug_perf, ui, canvas, animgen, metahuman_agents), engine toolset/tool counts, Axivor toolset registration, Agent Skills found."), TEXT(""));
-		Meta(TEXT("ue59_enable_preset"), TEXT("Enable (or disable) a UE 5.9 plugin preset or explicit plugins in the .uproject (restart required)."), TEXT("preset?=agents|blueprint_dsl|debug_perf|ui|canvas|animgen|metahuman_agents, plugins?[], enable?=true"));
+		Meta(TEXT("ue59_enable_preset"), TEXT("Enable (or disable) a UE 5.9 plugin preset or explicit plugins in the .uproject (restart required)."), TEXT("preset?=agents|blueprint_dsl|debug_perf|ui|canvas|animgen|ai_animation|uaf|metahuman_agents, plugins?[], enable?=true"));
 		Meta(TEXT("ue59_skills"), TEXT("UE 5.9 Markdown Agent Skills (engine, plugins, project): list them or read one skill's instructions."), TEXT("action=list|read, key?, filter?"));
 		Meta(TEXT("ue59_mcp_status"), TEXT("Native Unreal MCP server settings (port, tool search, auto start), Unreal Assistant state and how it coexists with Axivor's MCP server and 'Axivor' toolset."), TEXT(""));
 	}
@@ -337,6 +344,8 @@ void FUECPUE59ExtModule::StartupModule()
 	RegisterToolSafety(TEXT("ue59_mcp_status"),     EUECPToolSafety::Read);
 	RegisterToolSafety(TEXT("ue59_enable_preset"),  EUECPToolSafety::Write);
 
+	UECPUE59Studio::Register(D);
+
 	UE_LOG(LogUECPUE59Ext, Log, TEXT("Axivor UE 5.9 agentic pack registered (umbrella 'ue59')."));
 }
 
@@ -345,6 +354,7 @@ void FUECPUE59ExtModule::ShutdownModule()
 	if (!IUECPCoreModule::IsAvailable()) return;
 	IUECPToolDispatcher& D = IUECPCoreModule::Get().GetToolDispatcher();
 	for (const TCHAR* N : GTools) D.UnregisterHandler(FName(N));
+	UECPUE59Studio::Unregister(D);
 }
 
 IMPLEMENT_MODULE(FUECPUE59ExtModule, UECPUE59Ext)

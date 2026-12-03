@@ -23,3 +23,6 @@ DerivedDataCache/
 # Electronic Nodes (Hugo Attal, All Rights Reserved) — local merge, never publish
 /Source/ElectronicNodes/
 /UpdateConfig.ini
+
+# Local agent tooling
+/.claude/

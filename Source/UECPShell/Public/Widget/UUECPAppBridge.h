@@ -23,6 +23,7 @@ public:
 	void SubscribeToCrewEvents();
 
 	void PushCrewState();
+	void PushSubAgents();
 
 	void PushCrewActiveRunDetail();
 

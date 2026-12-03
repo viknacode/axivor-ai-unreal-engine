@@ -1342,7 +1342,7 @@ void SUECPMainWidget::OnAppBrowserLoaded()
 		GConfig->GetString(TEXT("BpGeneratorUltimate"), TEXT("CodeFontFamily"), CodeFontFamily, FSettingsManager::GetGlobalConfigPath());
 		float FontSize = FSStr.IsEmpty() ? 13.5f : FCString::Atof(*FSStr);
 		if (Density.IsEmpty())     Density     = TEXT("normal");
-		if (AccentColor.IsEmpty()) AccentColor = TEXT("#8b7cf6");
+		if (AccentColor.IsEmpty()) AccentColor = TEXT("#d8a548");
 		if (ColorTheme.IsEmpty())  ColorTheme  = TEXT("dark");
 		if (CodeFontFamily.IsEmpty()) CodeFontFamily = TEXT("System Default");
 		FString LangCode = FUIConfigManager::Get().GetLanguage();

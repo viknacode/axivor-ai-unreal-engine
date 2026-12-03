@@ -14,6 +14,7 @@ namespace
 {
 
 	const FUECPToolCatalogEntry CoreCatalog[] = {
+		{ TEXT("agents"),          TEXT("Sub-agents: start background workers, each in its own session, that run in parallel and report back. spawn_agents(agents=[{task,name?,access?}]) for independent pieces of a big job, spawn_agent(task) for one; list_agents, agent_result(agent_id), agent_message(agent_id,message), stop_agent. A worker knows nothing about this chat, so each task must be self-contained. You receive one [SUB-AGENTS REPORT] when they finish."), true },
 		{ TEXT("asset_management"),TEXT("Find, list, move, duplicate, rename, delete, save, open, validate, fix-up, batch-rename, import, and inspect Content Browser assets."), true },
 		{ TEXT("config"),          TEXT("Read, analyze, and write Unreal project settings (typed get_/set_project_setting) and inspect raw .ini config layers."), true },
 		{ TEXT("crew"),            TEXT("Multi-agent crew runtime: dispatch_to a role, report_back to the orchestrator, checkpoint_pass/fail, complete the run, escalate to the user, ask_orchestrator. Use ONLY when you are a member of an active crew run — calls from outside a crew chat are denied."), true },

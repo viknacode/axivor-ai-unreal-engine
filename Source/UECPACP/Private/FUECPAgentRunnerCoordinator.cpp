@@ -1452,6 +1452,31 @@ void FUECPAgentRunnerCoordinator::SpawnACPInstance(const FString& ChatID, FAgent
 			bDestructiveConfirm = false;
 		}
 
+		// Unattended chats (sub-agents): nobody will click, so decide now.
+		//  - Axivor's own MCP tools are always let through here; the request pipeline applies the worker's
+		//    access rules (read-only / no destructive) and answers with a clear refusal.
+		//  - The agent's native tools (shell, file edits) are judged by kind.
+		if (IUECPCoreModule::IsAvailable() && I->ACPSession.IsValid())
+		{
+			const int32 Unattended = IUECPCoreModule::Get().GetCrewService().GetUnattendedAccessForChat(I->ChatID);
+			if (Unattended > 0)
+			{
+				const bool bAxivorTool = TitleLower.StartsWith(TEXT("uecp")) || TitleLower.Contains(TEXT("mcp__uecp")) || !StoredActionLower.IsEmpty();
+				const bool bAllow = bAxivorTool || Unattended == 3 || (Unattended == 2 && !bDestructive) || (Unattended == 1 && bBenign);
+				FString RejectOptionId;
+				for (const TPair<FString, FString>& O : Options)
+					if (O.Value == TEXT("reject_once") || O.Value == TEXT("reject_always")) { RejectOptionId = O.Key; break; }
+				const FString& Answer = bAllow ? ProceedOptionId : RejectOptionId;
+				UE_LOG(LogUECPACP, Log, TEXT("permission (unattended chat, access=%d) %s id=%s kind=%s title='%s'"),
+					Unattended, bAllow ? TEXT("allowed") : TEXT("rejected"), *ToolCallId, *ToolKind, *ToolTitle);
+				if (!Answer.IsEmpty())
+				{
+					I->ACPSession->RespondToPermission(ToolCallId, Answer);
+					return;
+				}
+			}
+		}
+
 		bool bShouldPrompt = true;
 		if (ChatMode == EAIInteractionMode::AutoEdit)
 		{

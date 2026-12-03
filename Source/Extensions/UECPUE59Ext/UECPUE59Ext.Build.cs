@@ -21,6 +21,8 @@ public class UECPUE59Ext : ModuleRules
 		{
 			"UnrealEd", "Projects",
 			"ToolsetRegistry", // FToolsetRegistry + MarkdownSkills (5.9)
+			"RHI", "Slate", "SlateCore", "InputCore",
+			"MovieScene", "LevelSequence", "LevelSequenceEditor", "Sequencer", // animgen_generate_all
 		});
 	}
 }

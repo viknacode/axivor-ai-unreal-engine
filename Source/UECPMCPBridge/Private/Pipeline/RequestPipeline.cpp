@@ -244,8 +244,14 @@ FMcpPipelineResponse FRequestPipeline::Process(const FMcpPipelineRequest& Reques
 		}
 	}
 
-	const EAIInteractionMode Mode =
+	EAIInteractionMode Mode =
 		IUECPCoreModule::Get().GetArchitectService().GetActiveInteractionMode();
+	// A sub-agent works in a background chat: the mode of whatever chat is on screen must not decide
+	// what it may do. Its own access level (read / write / full) was already applied by the crew gate above.
+	if (bCrewTokenValid && IUECPCoreModule::Get().GetCrewService().GetUnattendedAccessForChat(Request.CallerChatId) > 0)
+	{
+		Mode = EAIInteractionMode::AutoEdit;
+	}
 
 	if (Mode == EAIInteractionMode::JustChat && !IsReadOnlyCommand(CommandType))
 	{
@@ -282,7 +288,12 @@ FMcpPipelineResponse FRequestPipeline::Process(const FMcpPipelineRequest& Reques
 
 			using EConfirmDecision = IUECPNotificationService::EConfirmDecision;
 			FUECPConfirmOutcome Outcome;
-			if (UECPConfirmMemory::IsApproved(Request.CallerChatId, CommandType))
+			if (IUECPCoreModule::Get().GetCrewService().ShouldAutoApproveDestructiveForChat(Request.CallerChatId))
+			{
+				// Crew roles / sub-agents with auto-approve work unattended: nobody is there to answer a prompt.
+				Outcome.Decision = EConfirmDecision::Proceed;
+			}
+			else if (UECPConfirmMemory::IsApproved(Request.CallerChatId, CommandType))
 			{
 				Outcome.Decision = EConfirmDecision::Proceed;
 				UE_LOG(LogMCPTool, Log, TEXT("[confirm] '%s' already approved in this chat — not asking again"), *CommandType);

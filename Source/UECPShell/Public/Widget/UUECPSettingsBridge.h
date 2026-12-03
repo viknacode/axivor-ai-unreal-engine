@@ -94,6 +94,13 @@ public:
 
 	void PushExtensionsPending();
 
+	// Axivor Studio (UE 5.9): runs one of the allow-listed setup/status tools and answers through
+	// window.onStudioToolResult(callbackId, json).
+	UFUNCTION() void RunStudioTool(const FString& ToolName, const FString& ArgsJson, const FString& CallbackId);
+	// Stores the user's Hugging Face token in Kimodo's own per-user settings. Typed by the user in
+	// the Studio window; never routed through a tool call or a model.
+	UFUNCTION() void SetKimodoToken(const FString& Token);
+	UFUNCTION() void RestartEditorForStudio();
 	UFUNCTION() void RequestMcpStatus();
 
 	UFUNCTION() void SetMcpLanAccess(bool bEnabled);

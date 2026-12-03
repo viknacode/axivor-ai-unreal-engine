@@ -3,7 +3,7 @@
   "api_version": 1,
   "extension_id": "UE59Features",
   "display_name": "Unreal 5.9 Agentic Pack",
-  "description": "Tools and guidance for the Unreal Engine 5.9 agentic stack: native Unreal MCP server (coexistence with Axivor's MCP), the new Toolset Registry toolsets (Blueprint Graph DSL, Console, Perf, NavMesh, FileSystem, SceneCapture, Knowledge Base, MCP Client...), Markdown Agent Skills, Unreal Assistant, Unreal Canvas and AnimGen. Status report, one-call plugin presets and skill listing/reading.",
+  "description": "Tools and guidance for the Unreal Engine 5.9 agentic stack: native Unreal MCP server (coexistence with Axivor's MCP), the new Toolset Registry toolsets (Blueprint Graph DSL, Console, Perf, NavMesh, FileSystem, SceneCapture, Knowledge Base, MCP Client...), Markdown Agent Skills, Unreal Assistant, Unreal Canvas and AnimGen. Status report, one-call plugin presets and skill listing/reading. Also: AI animation (Kimodo text-to-motion) setup and generation, and the Fab Agent API (search, details, library, install).",
   "category": "Engine",
   "catalog_blurb": "5.9 agent stack: MCP, toolsets, Agent Skills, Knowledge Base, Canvas, AnimGen.",
   "required_module_name": "UECPUE59Ext",
@@ -15,15 +15,29 @@
     "ToolsetRegistry"
   ],
   "owned_umbrellas": [
-    "ue59"
+    "ue59",
+    "animgen",
+    "fab"
   ],
   "owned_tools": [
     "ue59_feature_status",
     "ue59_enable_preset",
     "ue59_skills",
-    "ue59_mcp_status"
+    "ue59_mcp_status",
+    "animgen_status",
+    "animgen_setup",
+    "animgen_configure",
+    "animgen_generate_all",
+    "fab_search",
+    "fab_details",
+    "fab_my_library",
+    "fab_install",
+    "fab_sign_in",
+    "fab_result"
   ],
   "umbrella_docs": {
-    "ue59": "Docs/ue59.md"
+    "ue59": "Docs/ue59.md",
+    "animgen": "Docs/animgen.md",
+    "fab": "Docs/fab.md"
   }
 }

@@ -42,6 +42,8 @@
 | Materials | Node graphs addressed by GUID handles, transactions (undo), validation that waits for shader compilation |
 | UE 5.8 | Procedural Vegetation Editor, Control Rig Physics, Direct Mesh Control, MetaHuman (Python), MegaLights / Lumen / Substrate presets, fast physics-asset iteration, Game Animation Sample setup |
 | Engine toolsets | Native UE 5.9 Toolset Registry and File Sandbox (persist / discard) |
+| Sub-agents | The agent can start background workers while it works: `spawn_agents` runs several in parallel, each in its own session, with `read` / `write` / `full` access, a concurrency limit and a timeout. The coordinating chat gets one report when they finish. An Agents dock in the chat shows each worker |
+| UE 5.9 Studio | Guided setup for AI animation (Kimodo text-to-motion): hardware check, plugins, Hugging Face token, tuning; `animgen` tools for the agent; Fab Agent API (`fab` search / details / library / install); presets for UAF Runtime and Unreal Canvas |
 | UE 5.9 agents | Axivor registered as the native `Axivor` toolset (usable from Unreal MCP and Unreal Assistant), Agent Skill shipped in `Skills/`, one-call presets for the 5.9 agent stack (toolsets, Knowledge Base, Blueprint Graph DSL, Canvas, AnimGen) |
 | Everything else | GAS, Niagara, UI/UMG/MVVM, Input, Data assets, Cinematics, Audio, Water, Vehicles, Mass, Mover, Geometry Script, Game Features, Packaging, Validation, Python |
 

@@ -1,6 +1,7 @@
 // Copyright 2026, BlueprintsLab, All rights reserved
 
 #include "UECPCrewModule.h"
+#include "SubAgents/SubAgentManager.h"
 #include "FUECPCrewCoordinator.h"
 #include "Tools/CrewTools.h"
 #include "UECPCoreModule.h"
@@ -19,6 +20,7 @@ void FUECPCrewModule::StartupModule()
 		IUECPCoreModule::Get().SetCrewService(CrewCoordinator);
 
 		UECPCrew::Tools::RegisterAll(IUECPCoreModule::Get().GetToolDispatcher());
+		UECPCrew::SubAgentTools::RegisterAll(IUECPCoreModule::Get().GetToolDispatcher());
 	}
 }
 
@@ -28,6 +30,7 @@ void FUECPCrewModule::ShutdownModule()
 
 	if (IUECPCoreModule::IsAvailable())
 	{
+		UECPCrew::SubAgentTools::UnregisterAll(IUECPCoreModule::Get().GetToolDispatcher());
 		UECPCrew::Tools::UnregisterAll(IUECPCoreModule::Get().GetToolDispatcher());
 		IUECPCoreModule::Get().SetCrewService(nullptr);
 	}
