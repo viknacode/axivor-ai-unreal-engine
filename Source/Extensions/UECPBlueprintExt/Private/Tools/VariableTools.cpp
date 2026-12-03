@@ -1585,6 +1585,9 @@ void HandleListOverridableFunctions(const FString& BpPath, FString& OutJsonStrin
 	FJsonSerializer::Serialize(Root.ToSharedRef(), Writer);
 }
 
+// Set by HandleReparentBlueprintFromArgs for a call made with force=true.
+static bool GReparentForceOverride = false;
+
 void HandleReparentBlueprint(const FString& BpPath, const FString& NewParentClass, FString& OutJsonString, FString& OutError)
 {
 
@@ -1632,12 +1635,45 @@ void HandleReparentBlueprint(const FString& BpPath, const FString& NewParentClas
 
 	FString OldParent = BP->ParentClass ? BP->ParentClass->GetName() : TEXT("None");
 
+	// A Blueprint whose parent class failed to load (deleted/unmigrated parent) cannot be recompiled
+	// safely: on UE 5.9 the compile right after reparenting asserts in the GC schema
+	// ("StructStride % 8 == 0") and takes the editor down — reproduced twice on BP_Inventory_Component,
+	// with this tool and with the editor's own reparent flags. Refuse unless explicitly forced.
+	if (!BP->ParentClass && !GReparentForceOverride)
+	{
+		OutError = FString::Printf(
+			TEXT("Reparent refused for '%s': its current parent class is missing (deleted or not migrated). ")
+			TEXT("Recompiling it with a new parent crashes Unreal 5.9 (GC schema assert). Restore or migrate the original parent class ")
+			TEXT("so the Blueprint loads correctly, then reparent. To try anyway (the editor may crash; save your work first), call again with force=true."),
+			*BpPath);
+		return;
+	}
+
+	// Mirrors FBlueprintEditor::ReparentBlueprint_NewParentChosen. The previous version forced a
+	// structural recompile and reinstanced with a raw memory copy; reparenting a Blueprint whose old
+	// parent was missing then crashed in the GC schema ("StructStride % 8 == 0", UE 5.9). The editor
+	// reinstances with delta serialization and skips new-variable default detection instead.
 	const FScopedTransaction Transaction(FText::FromString(TEXT("Reparent Blueprint")));
 	BP->Modify();
+	if (USimpleConstructionScript* SCS = BP->SimpleConstructionScript)
+	{
+		SCS->Modify();
+		for (USCS_Node* Node : SCS->GetAllNodes())
+		{
+			if (Node) Node->Modify();
+		}
+	}
 	BP->ParentClass = NewClass;
 	FBlueprintEditorUtils::RefreshAllNodes(BP);
-	FBlueprintEditorUtils::MarkBlueprintAsStructurallyModified(BP);
-	FKismetEditorUtilities::CompileBlueprint(BP, EBlueprintCompileOptions::SkipSave);
+	FBlueprintEditorUtils::MarkBlueprintAsModified(BP);
+	if (UBlueprintGeneratedClass* GenClass = Cast<UBlueprintGeneratedClass>(BP->GeneratedClass))
+	{
+		GenClass->PrepareToConformSparseClassData(NewClass->GetSparseClassDataStruct());
+	}
+	FKismetEditorUtilities::CompileBlueprint(BP,
+		EBlueprintCompileOptions::SkipSave
+		| EBlueprintCompileOptions::UseDeltaSerializationDuringReinstancing
+		| EBlueprintCompileOptions::SkipNewVariableDefaultsDetection);
 
 	OutJsonString = FString::Printf(
 		TEXT("{\"success\":true,\"blueprint_path\":\"%s\",\"old_parent\":\"%s\",\"new_parent\":\"%s\"}"),
@@ -2226,6 +2262,9 @@ void HandleReparentBlueprintFromArgs(const TSharedPtr<FJsonObject>& Args, FStrin
 	FString BP, PC;
 	Args->TryGetStringField(TEXT("blueprint_path"), BP);
 	Args->TryGetStringField(TEXT("new_parent_class"), PC);
+	bool bForce = false;
+	Args->TryGetBoolField(TEXT("force"), bForce);
+	TGuardValue<bool> ForceGuard(GReparentForceOverride, bForce);
 	HandleReparentBlueprint(BP, PC, OutJsonString, OutError);
 }
 

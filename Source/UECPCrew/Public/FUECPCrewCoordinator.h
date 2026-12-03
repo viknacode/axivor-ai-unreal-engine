@@ -63,6 +63,9 @@ public:
 	virtual bool SetRoleAllowlistOnRun(const FGuid& RunId, const FString& RoleId,
 		const TArray<FString>& Allowlist) override;
 	virtual bool ShouldAutoApproveDestructiveForChat(const FString& ChatId) const override;
+	virtual int32 GetUnattendedAccessForChat(const FString& ChatId) const override;
+	virtual FString GetSubAgentsStateJson() const override;
+	virtual FSimpleMulticastDelegate& OnSubAgentsChanged() override;
 	virtual bool ExportTemplate(const FString& TemplateId, FString& OutJson) const override;
 	virtual FString ImportTemplate(const FString& Json) override;
 

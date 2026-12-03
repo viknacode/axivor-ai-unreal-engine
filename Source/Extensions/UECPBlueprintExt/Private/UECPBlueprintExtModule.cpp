@@ -309,7 +309,7 @@ void FUECPBlueprintExtModule::StartupModule()
 		Meta(TEXT("set_function_access"),     TEXT("Set a function's access specifier (public/protected/private)."), TEXT("blueprint_path, function_name, access"));
 		Meta(TEXT("set_function_pure"),       TEXT("Toggle a function's pure (const, no-exec-pins) flag."), TEXT("blueprint_path, function_name, pure"));
 		Meta(TEXT("list_overridable_functions"), TEXT("List functions the Blueprint can override from its parent/interfaces."), TEXT("blueprint_path"));
-		Meta(TEXT("reparent_blueprint"),      TEXT("Reparent a Blueprint to a new parent class."), TEXT("blueprint_path, new_parent_class"));
+		Meta(TEXT("reparent_blueprint"),      TEXT("Reparent a Blueprint to a new parent class. Refused when the current parent class is missing (that compile crashes UE 5.9) unless force=true."), TEXT("blueprint_path, new_parent_class, force?=false"));
 		Meta(TEXT("add_macro"),               TEXT("Add a macro to a Blueprint or macro library."), TEXT("blueprint_path, macro_name"));
 		Meta(TEXT("delete_macro"),            TEXT("Delete a macro."), TEXT("blueprint_path, macro_name"));
 		Meta(TEXT("add_macro_parameter"),     TEXT("Add an input/output to a macro."), TEXT("blueprint_path, macro_name, param_name, param_type, direction"));

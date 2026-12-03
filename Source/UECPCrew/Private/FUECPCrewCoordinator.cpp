@@ -1,6 +1,7 @@
 // Copyright 2026, BlueprintsLab, All rights reserved
 
 #include "FUECPCrewCoordinator.h"
+#include "SubAgents/SubAgentManager.h"
 #include "Types/CrewTypes.h"
 #include "BuiltIn/CrewBuiltInTemplates.h"
 #include "Persistence/CrewManifest.h"
@@ -630,11 +631,28 @@ bool FUECPCrewCoordinator::SetRoleAllowlistOnRun(const FGuid& RunId, const FStri
 bool FUECPCrewCoordinator::ShouldAutoApproveDestructiveForChat(const FString& ChatId) const
 {
 	if (ChatId.IsEmpty()) return false;
+	if (UECPCrew::FSubAgentManager::Get().IsSubAgentChat(ChatId))
+		return UECPCrew::FSubAgentManager::Get().ShouldAutoApproveDestructive(ChatId);
 	const FChatRoleBinding* Bind = ChatToRoleMap.Find(ChatId);
 	if (!Bind) return false;
 	const FCrewRun* Run = FindRunById(Bind->RunId);
 	if (!Run) return false;
 	return Run->Caps.bAutoApproveDestructive;
+}
+
+int32 FUECPCrewCoordinator::GetUnattendedAccessForChat(const FString& ChatId) const
+{
+	return UECPCrew::FSubAgentManager::Get().UnattendedAccess(ChatId);
+}
+
+FString FUECPCrewCoordinator::GetSubAgentsStateJson() const
+{
+	return UECPCrew::FSubAgentManager::Get().StateJson();
+}
+
+FSimpleMulticastDelegate& FUECPCrewCoordinator::OnSubAgentsChanged()
+{
+	return UECPCrew::FSubAgentManager::Get().OnChanged();
 }
 
 bool FUECPCrewCoordinator::ExportTemplate(const FString& TemplateId, FString& OutJson) const
@@ -1165,6 +1183,10 @@ bool FUECPCrewCoordinator::IsToolAllowedForChat(const FString& ChatId, FName Too
 		OutDenyReason = TEXT("caller chat id is missing — crew tool gating cannot identify the caller (fail-closed)");
 		return false;
 	}
+	// Sub-agents (workers spawned by an agent) have their own access rules.
+	if (UECPCrew::FSubAgentManager::Get().IsSubAgentChat(ChatId))
+		return UECPCrew::FSubAgentManager::Get().IsToolAllowed(ChatId, ToolName, OutDenyReason);
+
 	const FChatRoleBinding* Bind = ChatToRoleMap.Find(ChatId);
 	if (!Bind) return true;
 

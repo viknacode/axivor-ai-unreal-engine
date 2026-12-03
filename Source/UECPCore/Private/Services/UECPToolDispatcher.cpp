@@ -3,13 +3,65 @@
 #include "UECPToolDispatcher.h"
 #include "UECPCoreModule.h"
 #include "Services/IUECPExtensionService.h"
+#include "Managers/SettingsManager.h"
 
 #include "Async/Async.h"
+#include "Containers/Ticker.h"
+#include "CoreGlobals.h"
+#include "Misc/ConfigCacheIni.h"
+#include "Templates/UnrealTemplate.h"
 #include "Async/TaskGraphInterfaces.h"
 #include "HAL/Event.h"
 #include "HAL/PlatformProcess.h"
+#include "Misc/ScopeExit.h"
 
 #include <initializer_list>
+
+namespace
+{
+	// Engine code called by a tool can open a modal dialog (e.g. FBlueprintEditorUtils asking
+	// "Load N unloaded child blueprints?" from unimplement_blueprint_interface). Inside an agent
+	// tool call nobody is watching it: the game thread sits in the modal loop, every later tool
+	// times out and the editor looks frozen until a human clicks. Running game-thread handlers
+	// with GIsRunningUnattendedScript makes FMessageDialog return its conservative default
+	// (No / Cancel) and log it instead. [BpGeneratorUltimate] SuppressToolModalDialogs=False opts out.
+	bool ShouldSuppressToolModalDialogs()
+	{
+		bool bSuppress = true;
+		GConfig->GetBool(TEXT("BpGeneratorUltimate"), TEXT("SuppressToolModalDialogs"), bSuppress,
+			FSettingsManager::GetGlobalConfigPath());
+		return bSuppress;
+	}
+
+	FUECPToolResult InvokeToolHandler(const IUECPToolDispatcher::FToolHandler& Handler, const TSharedPtr<FJsonObject>& Args)
+	{
+		if (IsInGameThread() && !GIsRunningUnattendedScript && ShouldSuppressToolModalDialogs())
+		{
+			TGuardValue<bool> Unattended(GIsRunningUnattendedScript, true);
+			return Handler(Args);
+		}
+		return Handler(Args);
+	}
+}
+
+namespace
+{
+	// Game-thread work for editor tools goes through the core ticker instead of
+	// AsyncTask(ENamedThreads::GameThread): task-graph game-thread tasks can run re-entrantly
+	// while the game thread waits on tasks mid-frame (Mass processing, parallel tick phases),
+	// and tools that delete assets / destroy actors there trip engine asserts. The core
+	// ticker fires only from the top of the engine loop.
+	template<typename FuncType>
+	void UECPRunOnGameThreadSafe(FuncType&& Func)
+	{
+		TSharedRef<FuncType, ESPMode::ThreadSafe> Shared = MakeShared<FuncType, ESPMode::ThreadSafe>(Forward<FuncType>(Func));
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Shared](float) -> bool
+		{
+			(*Shared)();
+			return false;
+		}));
+	}
+}
 
 namespace
 {
@@ -607,6 +659,13 @@ FString UECPToolDispatch::InferParamJsonType(const FString& Name, const FString&
 	return UECPParamSpec::InferType(Name, Rest);
 }
 
+bool UECPToolDispatch::IsLeanToolCatalog()
+{
+	bool bLean = true;
+	if (GConfig) GConfig->GetBool(TEXT("BpGeneratorUltimate"), TEXT("LeanToolCatalog"), bLean, FSettingsManager::GetGlobalConfigPath());
+	return bLean;
+}
+
 bool UECPToolDispatch::IsUmbrellaName(FName Name)
 {
 	static const TSet<FName> SeedUmbrellas = {
@@ -691,6 +750,16 @@ void FUECPToolDispatcherImpl::UnregisterHandler(FName ToolName)
 
 FUECPToolResult FUECPToolDispatcherImpl::ExecuteFromArgs(FName ToolName, const TSharedPtr<FJsonObject>& Args)
 {
+	const double ToolStartSeconds = FPlatformTime::Seconds();
+	ON_SCOPE_EXIT
+	{
+		const double ToolMs = (FPlatformTime::Seconds() - ToolStartSeconds) * 1000.0;
+		if (ToolMs >= 100.0)
+		{
+			UE_LOG(LogTemp, Log, TEXT("[Architect][tool] %s took %.0f ms"), *ToolName.ToString(), ToolMs);
+		}
+	};
+
 	NormalizePathArgs(Args);
 
 	FToolHandler Handler;
@@ -713,7 +782,7 @@ FUECPToolResult FUECPToolDispatcherImpl::ExecuteFromArgs(FName ToolName, const T
 		// already on the game thread run inline. Both avoid a marshal round-trip.
 		if (!bRequiresGT || bOnGT)
 		{
-			return Handler(Args);
+			return InvokeToolHandler(Handler, Args);
 		}
 
 		// GameThread-affinity tool invoked from a background thread (e.g. the MCP HTTP
@@ -739,11 +808,18 @@ FUECPToolResult FUECPToolDispatcherImpl::ExecuteFromArgs(FName ToolName, const T
 		TSharedPtr<FGtDispatchState, ESPMode::ThreadSafe> State = MakeShared<FGtDispatchState, ESPMode::ThreadSafe>();
 		State->Event = FPlatformProcess::GetSynchEventFromPool(false);
 
-		AsyncTask(ENamedThreads::GameThread, [Handler, Args, State]()
+		// Run on the core ticker, not as a task-graph game-thread task: AsyncTask(GameThread)
+		// work is also executed re-entrantly whenever the game thread waits on tasks mid-frame
+		// (e.g. inside Mass processing or parallel world tick phases). Editor tools that delete
+		// assets, collect garbage or destroy actors/entities there trip engine asserts such as
+		// "FMassEntityManager::BatchDestroyEntities called during mass processing" (seen on 5.9).
+		// The core ticker only fires from the top of the engine loop, outside the world tick.
+		FTSTicker::GetCoreTicker().AddTicker(FTickerDelegate::CreateLambda([Handler, Args, State](float) -> bool
 		{
-			State->Result = Handler(Args);
+			State->Result = InvokeToolHandler(Handler, Args);
 			State->Event->Trigger();
-		});
+			return false; // one-shot
+		}));
 
 		// 120s upper bound: long enough for slow-but-legitimate game-thread work
 		// (asset saves, cooks-in-editor), short enough that a truly stuck editor
@@ -905,7 +981,7 @@ void FUECPToolDispatcherImpl::ExecuteFromArgsAsync(FName ToolName, const TShared
 		if (OnComplete)
 		{
 			if (IsInGameThread()) OnComplete(MoveTemp(R));
-			else AsyncTask(ENamedThreads::GameThread,
+			else UECPRunOnGameThreadSafe(
 				[R = MoveTemp(R), OnComplete = MoveTemp(OnComplete)]() mutable { OnComplete(MoveTemp(R)); });
 		}
 		return;
@@ -918,22 +994,22 @@ void FUECPToolDispatcherImpl::ExecuteFromArgsAsync(FName ToolName, const TShared
 	{
 		if (!OnComplete) return;
 		if (IsInGameThread()) OnComplete(MoveTemp(R));
-		else AsyncTask(ENamedThreads::GameThread,
+		else UECPRunOnGameThreadSafe(
 			[R = MoveTemp(R), OnComplete = MoveTemp(OnComplete)]() mutable { OnComplete(MoveTemp(R)); });
 	};
 
 	if (bRequiresGT && bOnGT)
 	{
-		DeliverOnGT(HandlerCopy(Args));
+		DeliverOnGT(InvokeToolHandler(HandlerCopy, Args));
 		return;
 	}
 
 	if (bRequiresGT)
 	{
-		AsyncTask(ENamedThreads::GameThread,
+		UECPRunOnGameThreadSafe(
 			[HandlerCopy, Args, DeliverOnGT = MoveTemp(DeliverOnGT)]() mutable
 			{
-				DeliverOnGT(HandlerCopy(Args));
+				DeliverOnGT(InvokeToolHandler(HandlerCopy, Args));
 			});
 		return;
 	}

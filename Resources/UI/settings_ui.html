@@ -11,12 +11,12 @@
   --bg-border:rgba(148,163,184,.14);
   --bg-input:#0c1018;
   --bg-hover:rgba(255,255,255,.045);
-  --accent:#8b7cf6;
-  --accent-dim:rgba(139,124,246,.14);
+  --accent:#d8a548;
+  --accent-dim:rgba(216,165,72,.14);
   --accent-hover:#9d90ff;
-  --accent-border:rgba(139,124,246,.28);
-  --accent-ultra:rgba(139,124,246,.06);
-  --accent-think:rgba(139,124,246,.16);
+  --accent-border:rgba(216,165,72,.28);
+  --accent-ultra:rgba(216,165,72,.06);
+  --accent-think:rgba(216,165,72,.16);
   --accent2:#22d3ee;--accent2-dim:rgba(34,211,238,.12);--accent2-border:rgba(34,211,238,.24);--accent2-think:rgba(34,211,238,.12);
   --text:#eef2f7;
   --text-2:#9aa6b8;
@@ -47,7 +47,7 @@ body{font-family:var(--ui-font,-apple-system,BlinkMacSystemFont,'Segoe UI',syste
 #tour-card-btns{display:flex;align-items:center;gap:8px}
 .tour-btn{padding:6px 14px;border-radius:7px;border:1px solid var(--bg-border);background:transparent;color:var(--text-2);font:inherit;font-size:12px;cursor:pointer;transition:background .12s,border-color .12s,color .12s}
 .tour-btn:hover{border-color:var(--accent);color:var(--accent)}
-.tour-btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.tour-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff)}
 .tour-btn.primary:hover{background:var(--accent-hover);color:#fff}
 .tour-btn.skip{margin-right:auto;border-color:transparent;color:var(--text-3);padding-left:0}
 .tour-btn.skip:hover{color:var(--text);border-color:transparent}
@@ -94,7 +94,7 @@ select option{background:#151a25}
 
 /* ── Buttons ── */
 .btn{padding:7px 16px;border-radius:7px;border:none;font-size:12.5px;font-family:inherit;cursor:pointer;font-weight:500;transition:all .14s;letter-spacing:.01em;display:inline-flex;align-items:center;gap:6px}
-.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent-hover)}
+.btn-primary{background:var(--accent);color:var(--on-accent,#fff)}.btn-primary:hover{background:var(--accent-hover)}
 .btn-ghost{background:transparent;color:var(--text-2);border:1px solid var(--bg-border)}.btn-ghost:hover{color:var(--text);border-color:var(--bg-card2)}
 .btn-sm{padding:4px 11px;font-size:12px}
 
@@ -109,7 +109,7 @@ select option{background:#151a25}
 .slots{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
 .slot-btn{width:36px;height:36px;border-radius:7px;border:1px solid var(--bg-border);background:var(--bg-input);color:var(--text-2);cursor:pointer;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:all .14s;font-family:inherit}
 .slot-btn:hover{border-color:var(--bg-card2);color:var(--text)}
-.slot-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 3px var(--accent-dim)}
+.slot-btn.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent,#fff);box-shadow:0 0 0 3px var(--accent-dim)}
 .slot-active-lbl{font-size:12px;color:var(--text-2);margin-bottom:14px}
 .slot-active-lbl strong{color:var(--accent);font-weight:600}
 
@@ -146,14 +146,14 @@ select option{background:#151a25}
 .acp-icon-fb{display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;color:var(--accent);background:var(--accent-dim);text-transform:uppercase}
 
 /* "Update available" pill */
-.acp-update-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);background:var(--accent-dim);border:1px solid rgba(139,124,246,.32);padding:2px 7px;border-radius:5px;white-space:nowrap}
+.acp-update-badge{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--accent);background:var(--accent-dim);border:1px solid rgba(216,165,72,.32);padding:2px 7px;border-radius:5px;white-space:nowrap}
 
 /* Active (pinned) card */
 .acp-active-card{border:1px solid var(--accent);border-radius:11px;padding:16px 17px;background:linear-gradient(180deg,var(--accent-dim),var(--bg-card) 62%);box-shadow:0 0 0 1px var(--accent),0 8px 26px rgba(0,0,0,.28);margin-bottom:22px}
 .acp-active-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .acp-active-id{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
 .acp-active-namerow{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.acp-active-label{font-size:9px;text-transform:uppercase;letter-spacing:.9px;color:#fff;font-weight:700;background:var(--accent);padding:2px 7px;border-radius:5px}
+.acp-active-label{font-size:9px;text-transform:uppercase;letter-spacing:.9px;color:var(--on-accent,#fff);font-weight:700;background:var(--accent);padding:2px 7px;border-radius:5px}
 .acp-active-name{font-size:16px;font-weight:600;color:var(--text);letter-spacing:-.01em}
 .acp-active-ver{font-size:11px;color:var(--text-3);font-family:monospace}
 .acp-active-desc{font-size:12px;color:var(--text-2);line-height:1.5;margin-bottom:14px}
@@ -243,7 +243,7 @@ select option{background:#151a25}
 .install-info-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
 /* ── System Requirements platform tabs ── */
 .req-ptab{background:var(--bg-surface);border:1px solid var(--bg-border);border-radius:4px;color:var(--text-2);cursor:pointer;font-size:11px;font-family:inherit;padding:3px 10px;transition:background .12s,color .12s,border-color .12s}
-.req-ptab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.req-ptab.active{background:var(--accent);color:var(--on-accent,#fff);border-color:var(--accent)}
 .req-ptab:hover:not(.active){background:var(--bg-card);color:var(--text)}
 .install-guide{display:none;background:var(--bg-card2);border:1px solid var(--bg-border);border-radius:8px;padding:12px 14px;margin-top:10px;font-size:12px}
 .install-guide.open{display:block}
@@ -255,7 +255,7 @@ select option{background:#151a25}
 #sysreq-toggle:hover #sysreq-chevron{color:var(--text-2)}
 .install-guide-title{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3);margin-bottom:10px}
 .install-req{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
-.install-req-tag{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(139,124,246,.2);border-radius:4px;padding:2px 8px;font-size:11px;font-weight:600}
+.install-req-tag{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(216,165,72,.2);border-radius:4px;padding:2px 8px;font-size:11px;font-weight:600}
 .install-step{margin-bottom:8px}
 .install-step-lbl{font-size:10.5px;color:var(--text-3);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
 .install-cmd-row{display:flex;align-items:center;gap:6px;background:var(--bg-input);border:1px solid var(--bg-border);border-radius:6px;padding:6px 10px}
@@ -526,12 +526,12 @@ html.high-contrast.theme-light{--bg-border:rgba(0,0,0,.25);--text-2:#333;--text-
 body{
   font-family:var(--ui-font,var(--ax-font));
   background:
-    radial-gradient(900px 520px at 0% -10%,var(--accent-think,rgba(139,124,246,.16)) 0%,transparent 60%),
+    radial-gradient(900px 520px at 0% -10%,var(--accent-think,rgba(216,165,72,.16)) 0%,transparent 60%),
     radial-gradient(800px 480px at 105% 110%,var(--accent2-think,rgba(34,211,238,.12)) 0%,transparent 60%),
     var(--bg);
 }
 html.ax-noglow body,html.ax-style-minimal body{background:var(--bg)}
-::selection{background:rgba(139,124,246,.35);color:#fff}
+::selection{background:rgba(216,165,72,.35);color:#fff}
 ::-webkit-scrollbar{width:7px;height:7px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(148,163,184,.18);border-radius:8px;border:2px solid transparent;background-clip:padding-box}
@@ -540,11 +540,11 @@ html.ax-noglow body,html.ax-style-minimal body{background:var(--bg)}
 /* Header */
 .hdr{height:54px;padding:0 18px;border-bottom:1px solid var(--ax-hair);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)),var(--bg-panel);position:relative}
 html:not(.ax-noglass) .hdr{background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,0)),var(--ax-glass);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
-.hdr::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent-border,rgba(139,124,246,.28)) 30%,var(--accent2-border,rgba(34,211,238,.24)) 70%,transparent)}
+.hdr::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--accent-border,rgba(216,165,72,.28)) 30%,var(--accent2-border,rgba(34,211,238,.24)) 70%,transparent)}
 .hdr-back{border-radius:9px;border:1px solid var(--ax-hair);background:rgba(255,255,255,.03);padding:7px 12px;transition:all .15s var(--ax-ease)}
-.hdr-back:hover{background:var(--accent-ultra,rgba(139,124,246,.06));border-color:var(--accent-border,rgba(139,124,246,.28));color:var(--text)}
+.hdr-back:hover{background:var(--accent-ultra,rgba(216,165,72,.06));border-color:var(--accent-border,rgba(216,165,72,.28));color:var(--text)}
 .ax-hdr-brand{display:flex;align-items:center;gap:10px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);user-select:none}
-.ax-hdr-brand svg{width:22px;height:22px;filter:drop-shadow(0 0 8px rgba(139,124,246,.45))}
+.ax-hdr-brand svg{width:22px;height:22px;filter:drop-shadow(0 0 8px rgba(216,165,72,.45))}
 html.ax-noglow .ax-hdr-brand svg{filter:none}
 .ax-hdr-brand .ax-name{font-family:var(--ax-font-display);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--text)}
 .ax-hdr-brand .ax-name b{background:var(--ax-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -555,7 +555,7 @@ html.ax-noglow .ax-hdr-brand svg{filter:none}
 .sidebar{width:var(--sidebar);padding:14px 10px;border-right:1px solid var(--ax-hair);background:var(--bg-panel);gap:3px}
 .nav-item{border-radius:10px;padding:9px 11px;font-weight:500;position:relative;transition:all .15s var(--ax-ease)}
 .nav-item:hover{background:rgba(255,255,255,.045);color:var(--text)}
-.nav-item.active{background:var(--ax-grad-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent-border,rgba(139,124,246,.28))}
+.nav-item.active{background:var(--ax-grad-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent-border,rgba(216,165,72,.28))}
 .nav-item.active::before{content:'';position:absolute;left:-10px;top:9px;bottom:9px;width:3px;border-radius:0 3px 3px 0;background:var(--ax-grad)}
 .nav-item.active .nav-icon{color:var(--accent);opacity:1}
 
@@ -569,17 +569,17 @@ input[type=text],input[type=password],select,textarea{border-radius:9px;border-c
 input[type=text]:focus,input[type=password]:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
 select option{background:#151a25}
 .btn{border-radius:9px;font-weight:600}
-.btn-primary{background:var(--ax-grad);color:#fff;box-shadow:0 6px 18px -8px rgba(139,124,246,.5)}
+.btn-primary{background:var(--ax-grad);color:var(--on-accent,#fff);box-shadow:0 6px 18px -8px rgba(216,165,72,.5)}
 .btn-primary:hover{background:var(--ax-grad);filter:brightness(1.1)}
 .btn-ghost{border-color:var(--ax-hair)}
-.btn-ghost:hover{border-color:var(--accent-border,rgba(139,124,246,.28));color:var(--text);background:var(--accent-ultra,rgba(139,124,246,.06))}
+.btn-ghost:hover{border-color:var(--accent-border,rgba(216,165,72,.28));color:var(--text);background:var(--accent-ultra,rgba(216,165,72,.06))}
 .seg{border-radius:11px;border-color:var(--ax-hair);background:var(--bg-input)}
 .seg-btn{border-radius:8px}
-.seg-btn.active{background:var(--ax-grad-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent-border,rgba(139,124,246,.28))}
+.seg-btn.active{background:var(--ax-grad-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent-border,rgba(216,165,72,.28))}
 .slot-btn{border-radius:9px;border-color:var(--ax-hair)}
 .slot-btn.active{background:var(--ax-grad);border-color:transparent;box-shadow:0 0 0 3px var(--accent-dim)}
 .tgl{background:rgba(148,163,184,.22);width:40px;height:23px;border-radius:12px}
-.tgl.on{background:var(--ax-grad);box-shadow:0 0 12px rgba(139,124,246,.35)}
+.tgl.on{background:var(--ax-grad);box-shadow:0 0 12px rgba(216,165,72,.35)}
 html.ax-noglow .tgl.on{box-shadow:none}
 .tgl::after{top:3px;left:3px;width:17px;height:17px}
 .tgl.on::after{transform:translateX(17px)}
@@ -587,19 +587,19 @@ html.ax-noglow .tgl.on{box-shadow:none}
 .badge{border-radius:999px}
 .badge-wait{border-color:var(--ax-hair)}
 .accent-swatch{width:28px;height:28px;border:2px solid transparent}
-.accent-swatch.active{border-color:#fff;box-shadow:0 0 0 2px var(--accent-dim),0 0 14px rgba(139,124,246,.4)}
-.accent-swatch.ax-aurora{background:linear-gradient(135deg,#8b7cf6,#22d3ee)!important}
+.accent-swatch.active{border-color:#fff;box-shadow:0 0 0 2px var(--accent-dim),0 0 14px rgba(216,165,72,.4)}
+.accent-swatch.ax-aurora{background:linear-gradient(135deg,#d8a548,#22d3ee)!important}
 .color-row input[type=color]{border-radius:7px;border-color:var(--ax-hair)}
 .hint{color:var(--text-3)}
 .agent-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
-.acp-active-card{border-radius:14px;border:1px solid var(--accent-border,rgba(139,124,246,.28));background:linear-gradient(180deg,var(--accent-dim),var(--bg-card) 62%);box-shadow:0 0 0 1px transparent,0 14px 40px -24px rgba(139,124,246,.55)}
+.acp-active-card{border-radius:14px;border:1px solid var(--accent-border,rgba(216,165,72,.28));background:linear-gradient(180deg,var(--accent-dim),var(--bg-card) 62%);box-shadow:0 0 0 1px transparent,0 14px 40px -24px rgba(216,165,72,.55)}
 .acp-card{border-radius:12px;border-color:var(--ax-hair)}
-.acp-card:hover{border-color:var(--accent-border,rgba(139,124,246,.28));background:var(--bg-card2)}
+.acp-card:hover{border-color:var(--accent-border,rgba(216,165,72,.28));background:var(--bg-card2)}
 .acp-filter-input{border-radius:9px;border-color:var(--ax-hair)}
 .install-guide{border-radius:12px;border-color:var(--ax-hair)}
 .ext-tab{border-radius:8px}
-.ext-tab.active{background:var(--ax-grad-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent-border,rgba(139,124,246,.28))}
-.ext-tab.active .ext-tab-count{background:var(--accent);color:#fff}
+.ext-tab.active{background:var(--ax-grad-soft);color:var(--text);box-shadow:inset 0 0 0 1px var(--accent-border,rgba(216,165,72,.28))}
+.ext-tab.active .ext-tab-count{background:var(--accent);color:var(--on-accent,#fff)}
 .ext-card{border-radius:12px}
 .modal-content{border-radius:16px;border:1px solid var(--ax-hair);box-shadow:var(--ax-shadow);background:var(--bg-panel)}
 .modal-backdrop{background:rgba(3,6,12,.66)}
@@ -614,28 +614,28 @@ html:not(.ax-noglass) .modal-backdrop{backdrop-filter:blur(6px);-webkit-backdrop
 input[type=range]{accent-color:var(--accent)}
 
 /* Axivor Studio card */
-.ax-studio-hero{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--accent-border,rgba(139,124,246,.28));background:var(--ax-grad-soft);margin-bottom:16px}
-.ax-studio-hero svg{width:36px;height:36px;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(139,124,246,.45))}
+.ax-studio-hero{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;border:1px solid var(--accent-border,rgba(216,165,72,.28));background:var(--ax-grad-soft);margin-bottom:16px}
+.ax-studio-hero svg{width:36px;height:36px;flex-shrink:0;filter:drop-shadow(0 0 10px rgba(216,165,72,.45))}
 html.ax-noglow .ax-studio-hero svg{filter:none}
 .ax-studio-hero .t{font-family:var(--ax-font-display);font-weight:700;font-size:14px;color:var(--text)}
 .ax-studio-hero .d{font-size:11.5px;color:var(--text-2);margin-top:2px;line-height:1.45}
 .ax-style-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .ax-style-opt{border:1px solid var(--ax-hair);border-radius:12px;padding:10px;cursor:pointer;background:var(--bg-input);transition:all .15s var(--ax-ease);text-align:left;font-family:inherit;color:var(--text-2)}
-.ax-style-opt:hover{border-color:var(--accent-border,rgba(139,124,246,.28));color:var(--text)}
+.ax-style-opt:hover{border-color:var(--accent-border,rgba(216,165,72,.28));color:var(--text)}
 .ax-style-opt.active{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim);color:var(--text)}
 .ax-style-prev{height:54px;border-radius:8px;margin-bottom:8px;border:1px solid var(--ax-hair);position:relative;overflow:hidden;background:#0a0d14}
-.ax-style-prev::before{content:'';position:absolute;left:8px;top:8px;width:34%;height:6px;border-radius:3px;background:linear-gradient(90deg,#8b7cf6,#22d3ee)}
+.ax-style-prev::before{content:'';position:absolute;left:8px;top:8px;width:34%;height:6px;border-radius:3px;background:linear-gradient(90deg,#d8a548,#22d3ee)}
 .ax-style-prev::after{content:'';position:absolute;left:8px;right:8px;bottom:8px;height:14px;border-radius:5px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
-.ax-style-prev.aurora{background:radial-gradient(120px 60px at 0% 0%,rgba(139,124,246,.35),transparent 70%),radial-gradient(120px 60px at 100% 100%,rgba(34,211,238,.28),transparent 70%),#0a0d14}
-.ax-style-prev.graphite{background:#14161a}.ax-style-prev.graphite::before{background:#8b7cf6}
-.ax-style-prev.minimal{background:#0f131c}.ax-style-prev.minimal::before{background:#8b7cf6;width:20%}
+.ax-style-prev.aurora{background:radial-gradient(120px 60px at 0% 0%,rgba(216,165,72,.35),transparent 70%),radial-gradient(120px 60px at 100% 100%,rgba(34,211,238,.28),transparent 70%),#0a0d14}
+.ax-style-prev.graphite{background:#14161a}.ax-style-prev.graphite::before{background:#d8a548}
+.ax-style-prev.minimal{background:#0f131c}.ax-style-prev.minimal::before{background:#d8a548;width:20%}
 .ax-style-name{font-size:12.5px;font-weight:600}
 .ax-style-desc{font-size:10.5px;color:var(--text-3);margin-top:2px;line-height:1.4}
 
 /* Info / about */
-.ax-about{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:18px;border:1px solid var(--accent-border,rgba(139,124,246,.28));background:linear-gradient(135deg,var(--accent-dim),rgba(34,211,238,.06) 60%,var(--bg-card));margin-bottom:16px;position:relative;overflow:hidden}
+.ax-about{display:flex;align-items:center;gap:18px;padding:22px 24px;border-radius:18px;border:1px solid var(--accent-border,rgba(216,165,72,.28));background:linear-gradient(135deg,var(--accent-dim),rgba(34,211,238,.06) 60%,var(--bg-card));margin-bottom:16px;position:relative;overflow:hidden}
 .ax-about::after{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(closest-side,rgba(34,211,238,.18),transparent);pointer-events:none}
-.ax-about svg{width:64px;height:64px;flex-shrink:0;filter:drop-shadow(0 0 16px rgba(139,124,246,.5))}
+.ax-about svg{width:64px;height:64px;flex-shrink:0;filter:drop-shadow(0 0 16px rgba(216,165,72,.5))}
 html.ax-noglow .ax-about svg{filter:none}
 .ax-about .n{font-family:var(--ax-font-display);font-size:24px;font-weight:800;letter-spacing:.02em;color:var(--text);line-height:1.1}
 .ax-about .n b{background:var(--ax-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -662,18 +662,18 @@ html.ax-style-graphite .hdr::after{display:none}
 
 
 /* ── Inteligência: intro + richer segmented labels ── */
-.ax-ai-intro{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center;padding:20px 22px;border-radius:18px;border:1px solid var(--accent-border,rgba(139,124,246,.28));background:linear-gradient(135deg,var(--accent-dim),rgba(34,211,238,.06) 60%,var(--bg-card));margin-bottom:16px}
+.ax-ai-intro{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center;padding:20px 22px;border-radius:18px;border:1px solid var(--accent-border,rgba(216,165,72,.28));background:linear-gradient(135deg,var(--accent-dim),rgba(34,211,238,.06) 60%,var(--bg-card));margin-bottom:16px}
 .ax-ai-intro h2{font-family:var(--ax-font-display);font-size:17px;font-weight:800;color:var(--text);margin:0 0 6px;letter-spacing:-.01em}
 .ax-ai-intro p{font-size:12.5px;color:var(--text-2);line-height:1.55;margin:0}
 .ax-ai-steps{display:flex;flex-direction:column;gap:8px;margin-top:12px}
 .ax-ai-step{display:flex;gap:10px;align-items:flex-start;font-size:12px;color:var(--text-2)}
-.ax-ai-step>b{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--ax-grad);color:#fff;font-size:11px;align-items:center;justify-content:center;flex-shrink:0}
+.ax-ai-step>b{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--ax-grad);color:var(--on-accent,#fff);font-size:11px;align-items:center;justify-content:center;flex-shrink:0}
 .ax-ai-step span b{color:var(--text);font-weight:600}
 .ax-ai-mock{border-radius:14px;border:1px solid var(--ax-hair);background:var(--bg-input);padding:12px;box-shadow:0 14px 40px -24px rgba(0,0,0,.8)}
 .ax-ai-mock .ln{height:8px;border-radius:4px;background:rgba(255,255,255,.07);margin-bottom:8px}
 .ax-ai-mock .ln.w2{width:60%}
 .ax-ai-mock .bar{display:flex;align-items:center;gap:8px;margin-top:10px}
-.ax-ai-mock .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:9px;border:1px solid var(--accent-border,rgba(139,124,246,.28));background:var(--ax-grad-soft);font-size:11px;color:var(--text);font-weight:600;box-shadow:0 0 0 3px var(--accent-dim)}
+.ax-ai-mock .chip{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:9px;border:1px solid var(--accent-border,rgba(216,165,72,.28));background:var(--ax-grad-soft);font-size:11px;color:var(--text);font-weight:600;box-shadow:0 0 0 3px var(--accent-dim)}
 .ax-ai-mock .chip svg{width:12px;height:12px;color:var(--accent)}
 .ax-ai-mock .chip small{font-weight:400;color:var(--text-2)}
 .ax-ai-mock .send{margin-left:auto;width:26px;height:26px;border-radius:8px;background:var(--ax-grad)}
@@ -700,10 +700,10 @@ body{background:var(--bg)}
 
 
 /* ── Turbo mode card ── */
-.ax-turbo{border:1px solid var(--accent-border,rgba(139,124,246,.28));background:linear-gradient(180deg,var(--accent-dim),var(--bg-card) 70%)}
+.ax-turbo{border:1px solid var(--accent-border,rgba(216,165,72,.28));background:linear-gradient(180deg,var(--accent-dim),var(--bg-card) 70%)}
 .ax-turbo .card-label{color:var(--accent)}
 .ax-turbo-hero{display:flex;align-items:center;gap:14px;margin-bottom:8px}
-.ax-turbo-hero .ic{width:40px;height:40px;border-radius:12px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ax-turbo-hero .ic{width:40px;height:40px;border-radius:12px;background:var(--accent);color:var(--on-accent,#fff);display:flex;align-items:center;justify-content:center;flex-shrink:0}
 .ax-turbo-hero .ic svg{width:20px;height:20px}
 .ax-turbo-hero .t{font-family:var(--ax-font-display);font-weight:800;font-size:15px;color:var(--text)}
 .ax-turbo-hero .d{font-size:12px;color:var(--text-2);line-height:1.5;margin-top:2px}
@@ -711,6 +711,146 @@ body{background:var(--bg)}
 .ax-turbo-list div::before{content:'•';color:var(--accent);margin-right:6px}
 .ax-turbo-warn{font-size:11.5px;color:var(--warn);background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.3);border-radius:10px;padding:8px 12px;margin-top:8px;line-height:1.5}
 
+
+/* ══════════════════════════════════════════════════════════════════════════
+   Axivor — "Forge" identity (2026-12). Warm carbon, ivory type, one brass accent.
+   Display: Bahnschrift (DIN, condensed). Text: Segoe UI Variable. Data: Cascadia Mono.
+   All three ship with Windows, so the editor's embedded browser needs no network.
+   This layer sits last and only restyles; it does not change layout structure.
+   ══════════════════════════════════════════════════════════════════════════ */
+:root{
+  --bg:#0E0D0C; --bg-panel:#131210; --bg-card:#191715; --bg-card2:#23201C;
+  --bg-border:rgba(237,231,219,.09); --bg-input:#0B0A09; --bg-hover:rgba(237,231,219,.045);
+  --accent:#D8A548; --accent-hover:#E6B861; --accent-dim:rgba(216,165,72,.13);
+  --accent-border:rgba(216,165,72,.34); --accent-ultra:rgba(216,165,72,.05); --accent-think:rgba(216,165,72,.10);
+  --accent2:var(--accent); --accent2-dim:var(--accent-dim); --accent2-border:var(--accent-border); --accent2-think:transparent;
+  --text:#EDE7DB; --text-2:#A79F91; --text-3:#736C61; --text2:#A79F91; --text3:#736C61;
+  --ok:#86C97A; --warn:#E8823A; --err:#E5524F; --info:#6AA6F2;
+  --on-accent:#17120A;
+  --r:6px; --sidebar:212px;
+  --fx-display:'Bahnschrift','DIN Alternate','Segoe UI Variable Display','Segoe UI',sans-serif;
+  --fx-text:'Segoe UI Variable Text','Segoe UI Variable','Segoe UI',system-ui,sans-serif;
+  --fx-mono:'Cascadia Mono','Cascadia Code','Consolas',monospace;
+  --ax-font:var(--fx-text); --ax-font-display:var(--fx-display);
+  --ax-hair:var(--bg-border); --ax-grad:var(--accent); --ax-grad-soft:var(--accent-dim);
+  --ax-shadow:0 1px 0 rgba(237,231,219,.04) inset,0 14px 36px -22px rgba(0,0,0,.9);
+}
+html.theme-light{
+  --bg:#F3EFE7; --bg-panel:#EBE6DC; --bg-card:#FBF9F4; --bg-card2:#E4DED2;
+  --bg-border:rgba(40,32,20,.13); --bg-input:#FFFFFF; --bg-hover:rgba(40,32,20,.05);
+  --accent:#9A6B12; --accent-hover:#7F570C; --accent-dim:rgba(154,107,18,.12); --accent-border:rgba(154,107,18,.35);
+  --text:#1D1A15; --text-2:#5C554A; --text-3:#8A8275; --text2:#5C554A; --text3:#8A8275; --on-accent:#FFFFFF;
+}
+body{font-family:var(--ui-font,var(--fx-text));background:var(--bg);letter-spacing:0}
+
+/* Header: a thin instrument bar */
+.hdr{height:44px;background:var(--bg);border-bottom:1px solid var(--bg-border)}
+.hdr-back{border-radius:4px;background:transparent;border-color:var(--bg-border);color:var(--text-2)}
+.hdr-back:hover{background:var(--bg-hover);border-color:var(--accent-border);color:var(--text)}
+
+/* Sidebar: grouped, with a brass index mark instead of a filled pill */
+.sidebar{background:var(--bg);padding:14px 10px;gap:1px}
+.nav-group{font-family:var(--fx-display);font-stretch:85%;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);padding:14px 10px 6px}
+.nav-group:first-child{padding-top:2px}
+.nav-item{position:relative;border-radius:4px;padding:7px 10px;font-size:12.5px;font-weight:500;color:var(--text-2)}
+.nav-item:hover{background:var(--bg-hover);color:var(--text)}
+.nav-item.active{background:transparent;color:var(--text)}
+.nav-item.active::before{content:'';position:absolute;left:0;top:7px;bottom:7px;width:2px;background:var(--accent)}
+.nav-item.active .nav-icon{color:var(--accent);opacity:1}
+.nav-item:focus-visible,.btn:focus-visible,.seg-btn:focus-visible,.fx-clip:focus-visible,.fx-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* Content + cards */
+.content{padding:26px 32px 40px}
+.card{border-radius:var(--r);background:var(--bg-card);border:1px solid var(--bg-border);box-shadow:var(--ax-shadow);padding:20px}
+.card-label{font-family:var(--fx-display);font-stretch:85%;font-size:11px;font-weight:600;letter-spacing:.16em;color:var(--text-3)}
+.field-label{color:var(--text-2)}
+input[type=text],input[type=password],select,textarea{border-radius:4px;background:var(--bg-input)}
+input[type=text]:focus,input[type=password]:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+textarea{font-family:var(--fx-mono)}
+select option{background:var(--bg-card)}
+
+/* Buttons: brass with dark lettering, squared */
+.btn{border-radius:4px;font-weight:600;letter-spacing:.01em}
+.btn-primary{background:var(--accent);color:var(--on-accent)}
+.btn-primary:hover{background:var(--accent-hover);color:var(--on-accent)}
+.btn-ghost{border-color:var(--bg-border)}
+.btn-ghost:hover{border-color:var(--accent-border);color:var(--text)}
+.seg{border-radius:5px;background:var(--bg-input)}
+.seg-btn{border-radius:3px}
+.seg-btn.active{background:var(--bg-card2);box-shadow:inset 0 -2px 0 var(--accent)}
+.slot-btn{border-radius:4px}
+.slot-btn.active{color:var(--on-accent)}
+.badge{border-radius:3px;font-family:var(--fx-mono);font-size:11px}
+.tour-btn.primary{color:var(--on-accent)}
+::selection{background:var(--accent);color:var(--on-accent)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:var(--bg-card2);border:2px solid var(--bg);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:var(--text-3)}
+
+/* ── Studio ─────────────────────────────────────────────────────────────── */
+.fx-eyebrow{font-family:var(--fx-display);font-stretch:85%;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+.fx-title{font-family:var(--fx-display);font-stretch:82%;font-weight:600;font-size:34px;line-height:1.05;letter-spacing:.005em;color:var(--text);margin:6px 0 8px}
+.fx-lede{font-size:13.5px;line-height:1.6;color:var(--text-2);max-width:68ch}
+.fx-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:22px}
+.fx-verdict{flex-shrink:0;text-align:right}
+.fx-verdict b{display:block;font-family:var(--fx-display);font-stretch:85%;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
+.fx-verdict span{font-family:var(--fx-mono);font-size:11.5px;color:var(--text-3)}
+.fx-verdict.ready b{color:var(--ok)} .fx-verdict.todo b{color:var(--accent)}
+
+/* Readout: machine facts as instrument cells */
+.fx-readout{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr 1.4fr;border:1px solid var(--bg-border);border-radius:var(--r);background:var(--bg-card);margin-bottom:14px}
+.fx-cell{padding:12px 16px;border-left:1px solid var(--bg-border);min-width:0}
+.fx-cell:first-child{border-left:none}
+.fx-cell dt{font-family:var(--fx-display);font-stretch:85%;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text-3);margin-bottom:5px}
+.fx-cell dd{font-family:var(--fx-mono);font-size:14px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-cell dd small{font-size:11px;color:var(--text-3)}
+
+/* Signature: the setup as a Sequencer track */
+.fx-track{position:relative;border:1px solid var(--bg-border);border-radius:var(--r);background:
+  repeating-linear-gradient(90deg,transparent 0 39px,rgba(237,231,219,.035) 39px 40px),var(--bg-input);padding:26px 12px 12px;margin-bottom:14px}
+.fx-ruler{position:absolute;left:12px;right:12px;top:6px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;font-family:var(--fx-mono);font-size:10px;color:var(--text-3)}
+.fx-clips{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.fx-clip{position:relative;text-align:left;font:inherit;color:var(--text-2);cursor:pointer;border:1px solid var(--bg-border);border-left-width:3px;border-radius:3px;background:var(--bg-card);padding:10px 11px 11px;min-height:66px;transition:background .12s,border-color .12s}
+.fx-clip:hover{background:var(--bg-card2)}
+.fx-clip b{display:block;font-family:var(--fx-display);font-stretch:85%;font-size:13.5px;font-weight:600;letter-spacing:.02em;color:var(--text);margin-bottom:5px}
+.fx-clip span{font-family:var(--fx-mono);font-size:10.5px;letter-spacing:.04em;text-transform:uppercase}
+.fx-clip[data-state=done]{border-left-color:var(--ok)} .fx-clip[data-state=done] span{color:var(--ok)}
+.fx-clip[data-state=todo]{border-left-color:var(--text-3)} .fx-clip[data-state=todo] span{color:var(--text-3)}
+.fx-clip[data-state=warn]{border-left-color:var(--warn)} .fx-clip[data-state=warn] span{color:var(--warn)}
+.fx-clip[data-state=blocked]{border-left-color:var(--err)} .fx-clip[data-state=blocked] span{color:var(--err)}
+.fx-clip.sel{background:var(--bg-card2);border-color:var(--accent-border)}
+.fx-clip.next::after{content:'';position:absolute;left:-3px;top:-27px;bottom:-13px;width:1px;background:var(--accent);box-shadow:0 0 0 .5px var(--accent)}
+.fx-clip.next::before{content:'';position:absolute;left:-7px;top:-27px;border:4px solid transparent;border-top:6px solid var(--accent)}
+
+.fx-detail{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:start;border:1px solid var(--bg-border);border-radius:var(--r);background:var(--bg-card);padding:18px 20px;margin-bottom:26px}
+.fx-detail h3{font-family:var(--fx-display);font-stretch:85%;font-size:18px;font-weight:600;color:var(--text);margin-bottom:6px}
+.fx-detail p{font-size:13px;line-height:1.6;color:var(--text-2);max-width:70ch}
+.fx-detail p + p{margin-top:8px}
+.fx-detail a{color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.fx-note{margin-top:10px;padding:9px 12px;border-left:2px solid var(--warn);background:rgba(232,130,58,.07);font-size:12.5px;line-height:1.55;color:var(--text)}
+.fx-actions{display:flex;flex-direction:column;gap:8px;min-width:210px}
+.fx-btn{font:inherit;font-size:12.5px;font-weight:600;border-radius:4px;padding:9px 14px;cursor:pointer;border:1px solid var(--bg-border);background:transparent;color:var(--text);transition:background .12s,border-color .12s}
+.fx-btn:hover{border-color:var(--accent-border)}
+.fx-btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.fx-btn.primary:hover{background:var(--accent-hover)}
+.fx-btn:disabled{opacity:.45;cursor:default}
+.fx-token{display:flex;gap:8px;margin-top:12px;max-width:520px}
+.fx-token input{font-family:var(--fx-mono)}
+.fx-msg{font-family:var(--fx-mono);font-size:11.5px;color:var(--text-3);margin-top:8px;min-height:16px}
+.fx-msg.ok{color:var(--ok)} .fx-msg.err{color:var(--err)}
+
+.fx-sub{font-family:var(--fx-display);font-stretch:85%;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--bg-border)}
+.fx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fx-feat{border:1px solid var(--bg-border);border-radius:var(--r);background:var(--bg-card);padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-height:148px}
+.fx-feat h4{font-family:var(--fx-display);font-stretch:85%;font-size:16px;font-weight:600;color:var(--text)}
+.fx-feat p{font-size:12.5px;line-height:1.55;color:var(--text-2);flex:1}
+.fx-feat footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.fx-state{font-family:var(--fx-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--text-3)}
+.fx-state.on{color:var(--ok)} .fx-state.partial{color:var(--warn)}
+.fx-feat .fx-btn{padding:6px 12px;font-size:12px}
+@media (max-width:1100px){.fx-grid{grid-template-columns:repeat(2,1fr)}.fx-readout{grid-template-columns:1fr 1fr 1fr}.fx-cell:nth-child(4){border-left:none}.fx-clips,.fx-ruler{grid-template-columns:repeat(3,1fr)}.fx-clip.next::after,.fx-clip.next::before{display:none}}
+@media (max-width:760px){.fx-grid{grid-template-columns:1fr}.fx-head,.fx-detail{display:block}.fx-verdict{text-align:left;margin-top:12px}.fx-actions{margin-top:14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head>
 <body>
 
@@ -745,6 +885,7 @@ function _icon(id, size) {
 
 <div class="shell">
   <nav class="sidebar">
+    <div class="nav-group">Assistente</div>
     <button class="nav-item active" onclick="showSection('ai',this)">
       <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><path d="M10 2a8 8 0 100 16A8 8 0 0010 2zm0 14A6 6 0 1110 4a6 6 0 010 12zm-1-9h2v4H9V7zm0 5h2v2H9v-2z"/></svg>
       <span>Inteligência</span>
@@ -757,6 +898,12 @@ function _icon(id, size) {
       <svg class="nav-icon" viewBox="0 0 20 20" fill="currentColor"><rect x="7" y="1" width="6" height="10" rx="3"/><path d="M4 10a6 6 0 0012 0M10 16v3M7 19h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" fill="none"/></svg>
       <span data-i18n="s_nav_voice">Audio</span>
     </button>
+    <div class="nav-group">Unreal 5.9</div>
+    <button class="nav-item" id="nav-studio" onclick="showSection('studio',this)">
+      <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h16M2 10h16M2 15h16"/><rect x="4" y="3.5" width="5" height="3" rx=".5" fill="currentColor" stroke="none"/><rect x="10" y="8.5" width="6" height="3" rx=".5" fill="currentColor" stroke="none"/><rect x="6" y="13.5" width="4" height="3" rx=".5" fill="currentColor" stroke="none"/></svg>
+      <span>Studio</span>
+    </button>
+    <div class="nav-group">Editor</div>
     <button class="nav-item" onclick="showSection('appear',this)">
       <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="3"/><path d="M10 1v2M10 17v2M1 10h2M17 10h2M3.22 3.22l1.42 1.42M15.36 15.36l1.42 1.42M3.22 16.78l1.42-1.42M15.36 4.64l1.42-1.42"/></svg>
       <span data-i18n="s_nav_appear">Appearance</span>
@@ -773,6 +920,7 @@ function _icon(id, size) {
       <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="6" cy="6" r="2"/><circle cx="14" cy="6" r="2"/><circle cx="10" cy="16" r="2"/><path d="M6 8v2a4 4 0 004 4M14 8v2a4 4 0 01-4 4"/></svg>
       <span data-i18n="s_nav_sc">Source Control</span>
     </button>
+    <div class="nav-group">Agente</div>
     <button class="nav-item" onclick="showSection('tools',this)">
       <svg class="nav-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2a8 8 0 100 16 8 8 0 000-16zm0 3v5l3 2"/></svg>
       <span data-i18n="s_nav_tools">AI Behaviour</span>
@@ -1012,8 +1160,13 @@ function _icon(id, size) {
             <button class="pw-show" onclick="togglePw('api-key',this)">Show</button>
           </div>
 
-          <label class="field-label" data-i18n="s_custom_params">Custom Request Params (JSON)</label>
-          <textarea id="custom-params" placeholder='{"temperature":0.7,"max_completion_tokens":16384}' oninput="slotDirty()"></textarea>
+          <div class="hint" style="margin:12px 0">Basta escolher o modelo e colar sua chave de API. Os parâmetros necessários são configurados automaticamente.</div>
+          <details id="api-advanced">
+            <summary style="cursor:pointer">Opções avançadas (opcional)</summary>
+            <label class="field-label">Parâmetros extras (JSON, opcional)</label>
+            <textarea id="custom-params" placeholder='Deixe vazio para usar os padrões automáticos' oninput="slotDirty()"></textarea>
+            <div class="hint">Não precisa preencher. Este campo serve apenas para personalizar parâmetros da API.</div>
+          </details>
         </div>
       </div>
 
@@ -1272,7 +1425,7 @@ function _icon(id, size) {
 
         <label class="field-label" data-i18n="s_card_accent">Accent Color</label>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px" id="accent-presets">
-          <button class="accent-swatch active" data-color="#8b7cf6" onclick="selectAccent('#8b7cf6',this)" style="background:#8b7cf6" title="Axivor Violet (default)"></button>
+          <button class="accent-swatch active" data-color="#d8a548" onclick="selectAccent('#d8a548',this)" style="background:#d8a548" title="Axivor Violet (default)"></button>
           <button class="accent-swatch" data-color="#22d3ee" onclick="selectAccent('#22d3ee',this)" style="background:#22d3ee" title="Cyan"></button>
           <button class="accent-swatch" data-color="#f472b6" onclick="selectAccent('#f472b6',this)" style="background:#f472b6" title="Pink"></button>
           <button class="accent-swatch" data-color="#cf7c45" onclick="selectAccent('#cf7c45',this)" style="background:#cf7c45" title="Copper"></button>
@@ -1285,8 +1438,8 @@ function _icon(id, size) {
         </div>
         <div class="color-row" style="margin-bottom:14px">
           <label class="field-label" style="margin:0">Custom</label>
-          <input type="color" id="accent-color-picker" value="#8b7cf6" oninput="onAccentPickerInput(this.value)">
-          <input type="text" id="accent-hex" value="#8b7cf6" placeholder="#RRGGBB" oninput="onAccentHexInput(this.value)" style="width:84px;font-family:'Consolas',monospace;font-size:12px">
+          <input type="color" id="accent-color-picker" value="#d8a548" oninput="onAccentPickerInput(this.value)">
+          <input type="text" id="accent-hex" value="#d8a548" placeholder="#RRGGBB" oninput="onAccentHexInput(this.value)" style="width:84px;font-family:'Consolas',monospace;font-size:12px">
         </div>
 
         <label class="field-label" data-i18n="s_bg_color">Background</label>
@@ -1671,8 +1824,212 @@ function _icon(id, size) {
 
     </div><!-- /sec-sc -->
 
+    <!-- Studio (UE 5.9): AI animation setup + the 5.9 agent features -->
+    <div class="section" id="sec-studio">
+      <div class="fx-head">
+        <div>
+          <div class="fx-eyebrow">Studio · Unreal 5.9</div>
+          <h1 class="fx-title">Animação por IA</h1>
+          <p class="fx-lede">Descreva um movimento em texto e o Kimodo gera a animação de corpo inteiro no Sequencer. Ele roda neste computador. Esta tela prepara tudo, na ordem.</p>
+        </div>
+        <div class="fx-verdict todo" id="fx-verdict"><b>Verificando</b><span>lendo este computador…</span></div>
+      </div>
+
+      <dl class="fx-readout" id="fx-readout">
+        <div class="fx-cell"><dt>Placa de vídeo</dt><dd id="fx-gpu">—</dd></div>
+        <div class="fx-cell"><dt>VRAM</dt><dd id="fx-vram">—</dd></div>
+        <div class="fx-cell"><dt>Memória</dt><dd id="fx-ram">—</dd></div>
+        <div class="fx-cell"><dt>Disco livre</dt><dd id="fx-disk">—</dd></div>
+        <div class="fx-cell"><dt>Cada geração leva</dt><dd id="fx-speed">—</dd></div>
+      </dl>
+
+      <div class="fx-track" role="group" aria-label="Etapas de preparação">
+        <div class="fx-ruler" aria-hidden="true"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span><span>06</span></div>
+        <div class="fx-clips" id="fx-clips"></div>
+      </div>
+
+      <div class="fx-detail" id="fx-detail">
+        <div id="fx-detail-body"><h3>Lendo o estado do editor</h3><p>Isso leva um instante.</p></div>
+        <div class="fx-actions" id="fx-detail-actions"></div>
+      </div>
+
+      <h2 class="fx-sub">Também na Unreal 5.9</h2>
+      <div class="fx-grid" id="fx-grid"></div>
+    </div>
+
+<script>
+/* ── Axivor Studio ───────────────────────────────────────────────────────── */
+(function(){
+  var cbs={}, seq=0, status=null, features=null, selected=null;
+  var hasBridge=function(){return typeof window.ue!=='undefined'&&window.ue.bridge&&window.ue.bridge.runstudiotool;};
+
+  function call(tool,args,cb){
+    if(!hasBridge()){ cb({success:false,error:'no_bridge'}); return; }
+    var id='s'+(++seq); cbs[id]=cb;
+    window.ue.bridge.runstudiotool(tool, JSON.stringify(args||{}), id);
+  }
+  window.onStudioToolResult=function(id,json){
+    var cb=cbs[id]; delete cbs[id]; if(!cb) return;
+    var data; try{ data=JSON.parse(json); }catch(e){ data={success:false,error:'Resposta inválida do editor.'}; }
+    cb(data);
+  };
+
+  var STEP={
+    hardware:{t:'Este computador'}, plugins:{t:'Plugins'}, packages:{t:'Pacotes Python'},
+    token:{t:'Hugging Face'}, models:{t:'Modelos'}, tuning:{t:'Ajuste'}
+  };
+  var STATE={done:'pronto',todo:'a fazer',warn:'atenção',blocked:'indisponível'};
+  var SPEED={seconds:'segundos',slower:'dezenas de segundos',minutes:'minutos'};
+  var PLACE={Gpu:'na placa de vídeo',Cpu:'no processador',SystemRam:'na memória, codificando na placa'};
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function el(id){return document.getElementById(id);}
+  function open(url){ if(window.ue&&window.ue.bridge&&window.ue.bridge.openexternalurl) window.ue.bridge.openexternalurl(url); }
+  window.fxOpen=open;
+
+  function detailFor(id){
+    var s=status, hw=s.hardware||{}, rec=s.recommended||{}, codes=s.warning_codes||[], h='', a='';
+    var has=function(c){return codes.indexOf(c)>=0;};
+    if(id==='hardware'){
+      h='<h3>Este computador</h3>';
+      if(hw.nvidia_cuda) h+='<p>Placa NVIDIA encontrada. O modelo roda '+esc(PLACE[rec.model_placement]||'')+' e o codificador de texto '+esc(PLACE[rec.text_encoder_placement]||'')+'.</p>';
+      else h+='<p>Não há placa NVIDIA aqui, e o Kimodo só acelera com CUDA. Ele funciona no processador, mas cada geração leva minutos.</p>';
+      if(has('rtx50_torch')) h+='<div class="fx-note">Placa RTX série 50: a Unreal 5.9 instala o PyTorch 2.5.1 para CUDA 12.4, e essa série costuma precisar do PyTorch 2.7 ou mais novo. Se a primeira geração falhar com erro de CUDA, mude o modelo para o processador na etapa Ajuste. Ainda não foi testado neste computador.</div>';
+      if(has('low_ram')) h+='<div class="fx-note">Menos de 16 GB de memória. O codificador de texto pode não caber; 32 GB é o confortável.</div>';
+      if(has('low_disk')) h+='<div class="fx-note">Menos de 30 GB livres. O PyTorch (cerca de 5 GB) e os modelos (cerca de 20 GB) podem não caber.</div>';
+    } else if(id==='plugins'){
+      var st=stepState('plugins');
+      h='<h3>Plugins de animação</h3>';
+      if(st==='done') h+='<p>Kimodo, AnimGen Offline e os pacotes de Python estão ligados neste projeto.</p>';
+      else if(st==='blocked') h+='<p>Esta versão da engine não traz o Kimodo. Ele vem com a Unreal 5.9.</p>';
+      else { h+='<p>Kimodo e AnimGen Offline vêm desligados. Ligar grava no arquivo do projeto e pede reinício do editor.</p><p>No primeiro início depois disso, o editor baixa o PyTorch (cerca de 5 GB). Ele pode parecer parado por vários minutos.</p>';
+             a='<button class="fx-btn primary" onclick="fxSetup(this)">Ligar plugins</button>'; }
+    } else if(id==='packages'){
+      h='<h3>Pacotes Python</h3>'+(s.torch_installed?'<p>O PyTorch já está instalado neste projeto.</p>'
+        :'<p>O editor instala o PyTorch sozinho no primeiro início com os plugins ligados. Acompanhe no Output Log, procurando por <b>PipInstall</b>.</p>');
+    } else if(id==='token'){
+      h='<h3>Conectar o Hugging Face</h3>';
+      if(s.token_source) h+='<p>Token encontrado. O Kimodo já consegue baixar o codificador de texto.</p>';
+      h+='<p>O codificador de texto é o Llama 3 da Meta, que exige aprovação. Peça acesso em <a onclick="fxOpen(\'https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct\')">meta-llama/Meta-Llama-3-8B-Instruct</a>, crie um token de leitura em <a onclick="fxOpen(\'https://huggingface.co/settings/tokens\')">huggingface.co/settings/tokens</a> e cole aqui.</p>'
+        +'<div class="fx-token"><input type="password" id="fx-token-input" placeholder="hf_…" autocomplete="off" spellcheck="false"><button class="fx-btn primary" onclick="fxSaveToken()">Salvar token</button></div>'
+        +'<div class="fx-msg" id="fx-token-msg">O token fica só nas preferências do editor neste computador. Nenhum modelo de IA o recebe.</div>';
+    } else if(id==='models'){
+      h='<h3>Modelos</h3>'+(s.models_downloaded?'<p>O Kimodo e o codificador de texto já estão baixados.</p>'
+        :'<p>Cerca de 20 GB são baixados na primeira geração e reaproveitados depois. Não há nada para fazer aqui antes disso.</p>');
+    } else if(id==='tuning'){
+      var cur=s.settings||{};
+      h='<h3>Ajuste para este computador</h3>';
+      if(!cur.available) h+='<p>O ajuste é aplicado depois que os plugins estiverem carregados.</p>';
+      else {
+        h+='<p>Recomendado aqui: modelo '+esc(PLACE[rec.model_placement]||'')+', codificador de texto '+esc(PLACE[rec.text_encoder_placement]||'')+', em '+(rec.text_encoder_precision==='Full'?'precisão total':'4 bits')+'.</p>';
+        if(stepState('tuning')!=='done') a='<button class="fx-btn primary" onclick="fxSetup(this)">Aplicar ajuste recomendado</button>';
+        a+='<button class="fx-btn" onclick="fxConfigure(\'Cpu\')">Rodar no processador</button>';
+      }
+    }
+    return {h:h,a:a};
+  }
+  function stepState(id){ var st=(status.steps||[]).filter(function(x){return x.id===id;})[0]; return st?st.state:'todo'; }
+
+  function render(){
+    var s=status; if(!s) return;
+    var hw=s.hardware||{}, rec=s.recommended||{};
+    el('fx-gpu').textContent=hw.gpu||'Não identificada';
+    el('fx-vram').innerHTML=hw.vram_gb?esc(Math.round(hw.vram_gb))+' <small>GB</small>':'—';
+    el('fx-ram').innerHTML=hw.ram_gb?esc(hw.ram_gb)+' <small>GB</small>':'—';
+    el('fx-disk').innerHTML=hw.disk_free_gb?esc(hw.disk_free_gb)+' <small>GB</small>':'—';
+    el('fx-speed').textContent=SPEED[rec.expected_speed]||'—';
+    var v=el('fx-verdict');
+    v.className='fx-verdict '+(s.ready?'ready':'todo');
+    var left=(s.steps||[]).filter(function(x){return x.state==='todo'||x.state==='blocked';}).length;
+    v.innerHTML=s.ready?'<b>Pronto para gerar</b><span>abra uma Level Sequence</span>':'<b>Em preparação</b><span>'+left+(left===1?' etapa falta':' etapas faltam')+'</span>';
+
+    var next=null;
+    (s.steps||[]).forEach(function(st){ if(!next&&(st.state==='todo'||st.state==='blocked')) next=st.id; });
+    if(!selected) selected=next||'hardware';
+    el('fx-clips').innerHTML=(s.steps||[]).map(function(st){
+      var m=STEP[st.id]||{t:st.title};
+      return '<button class="fx-clip'+(st.id===selected?' sel':'')+(st.id===next?' next':'')+'" data-state="'+esc(st.state)+'" onclick="fxSelect(\''+esc(st.id)+'\')"><b>'+esc(m.t)+'</b><span>'+esc(STATE[st.state]||st.state)+'</span></button>';
+    }).join('');
+    var d=detailFor(selected);
+    el('fx-detail-body').innerHTML=d.h; el('fx-detail-actions').innerHTML=d.a;
+  }
+
+  var FEATS=[
+    {k:'mcp',t:'Unreal MCP',p:'O servidor MCP da Epic sobe junto com o editor. Todas as ferramentas do Axivor aparecem nele como o toolset Axivor.',preset:'agents'},
+    {k:'fab',t:'Fab Agent API',p:'O agente pesquisa a Fab, lê os detalhes e instala o que é gratuito ou o que você já comprou. Ele não compra nada.',fab:true},
+    {k:'dsl',t:'Blueprint Graph DSL',p:'Uma linguagem de texto para ler e reescrever grafos inteiros de Blueprint, boa para mudanças grandes.',preset:'blueprint_dsl'},
+    {k:'uaf',t:'UAF Runtime',p:'O novo runtime de animação em nós, com o editor Anim Tree, Motion Matching, Choosers e State Tree.',preset:'uaf'},
+    {k:'canvas',t:'Unreal Canvas',p:'Um espaço para gerar imagens, vídeo e malhas com IA. Usa as suas próprias chaves dos serviços.',preset:'canvas'},
+    {k:'debug',t:'Depuração e desempenho',p:'Console, perfil de CPU e GPU, Rewind Debugger, inspeção de Slate e consultas de navmesh para o agente.',preset:'debug_perf'}
+  ];
+  function renderFeatures(){
+    var f=features||{}, presets=f.presets||{};
+    el('fx-grid').innerHTML=FEATS.map(function(x){
+      var state='', cls='', btn='';
+      if(x.fab){
+        state=(f.engine_toolsets_enabled>0)?'disponível':'precisa dos toolsets'; cls=(f.engine_toolsets_enabled>0)?'on':'';
+        btn='<button class="fx-btn" onclick="fxFabSignIn(this)">Entrar na Fab</button>';
+      } else {
+        var p=presets[x.preset]||{}, sum=String(p._summary||''), m=sum.match(/(\d+)\/(\d+)/);
+        var on=m?+m[1]:0, tot=m?+m[2]:0;
+        if(tot&&on===tot){ state='ligado'; cls='on'; }
+        else if(on>0){ state=on+' de '+tot+' ligados'; cls='partial'; btn='<button class="fx-btn" onclick="fxEnable(\''+x.preset+'\',this)">Ligar o resto</button>'; }
+        else { state='desligado'; btn='<button class="fx-btn" onclick="fxEnable(\''+x.preset+'\',this)">Ligar</button>'; }
+        if(x.k==='mcp'&&f.engine_tools_enabled) state+=' · '+f.engine_tools_enabled+' ferramentas';
+      }
+      return '<article class="fx-feat"><h4>'+esc(x.t)+'</h4><p>'+esc(x.p)+'</p><footer><span class="fx-state '+cls+'">'+esc(state)+'</span>'+btn+'</footer></article>';
+    }).join('');
+  }
+
+  function fail(data){
+    var msg=data.error==='no_bridge'?'Abra esta tela dentro do editor da Unreal para ver o estado real.':(data.error||'O editor não respondeu.');
+    el('fx-verdict').innerHTML='<b>Sem leitura</b><span>veja abaixo</span>';
+    el('fx-detail-body').innerHTML='<h3>Não foi possível ler o estado</h3><p>'+esc(msg)+'</p>';
+    el('fx-detail-actions').innerHTML='<button class="fx-btn" onclick="fxRefresh()">Tentar de novo</button>';
+  }
+
+  window.fxRefresh=function(){
+    call('animgen_status',{},function(d){ if(d&&d.steps){ status=d; render(); } else fail(d||{}); });
+    call('ue59_feature_status',{},function(d){ if(d&&d.presets){ features=d; renderFeatures(); } else { features={}; renderFeatures(); } });
+  };
+  window.fxSelect=function(id){ selected=id; render(); };
+  window.fxSetup=function(btn){
+    btn.disabled=true; btn.textContent='Aplicando…';
+    call('animgen_setup',{},function(d){
+      if(d&&d.restart_required){
+        el('fx-detail-body').innerHTML='<h3>Plugins ligados</h3><p>Falta reiniciar o editor. Nesse início ele baixa o PyTorch (cerca de 5 GB) e pode parecer parado por alguns minutos. Salve o seu trabalho antes.</p>';
+        el('fx-detail-actions').innerHTML='<button class="fx-btn primary" onclick="fxRestart()">Reiniciar o editor</button><button class="fx-btn" onclick="fxRefresh()">Reiniciar depois</button>';
+      } else if(d&&d.error){ fail(d); } else { fxRefresh(); }
+    });
+  };
+  window.fxRestart=function(){ if(window.ue&&window.ue.bridge&&window.ue.bridge.restarteditorforstudio) window.ue.bridge.restarteditorforstudio(); };
+  window.fxConfigure=function(place){ call('animgen_configure',{model_placement:place},function(d){ if(d&&d.error) fail(d); else fxRefresh(); }); };
+  window.fxEnable=function(preset,btn){
+    btn.disabled=true; btn.textContent='Ligando…';
+    call('ue59_enable_preset',{preset:preset},function(d){
+      if(d&&d.error){ btn.disabled=false; btn.textContent='Tentar de novo'; return; }
+      btn.textContent=(d&&d.restart_required)?'Reinicie o editor':'Ligado';
+      call('ue59_feature_status',{},function(x){ if(x&&x.presets){ features=x; } });
+    });
+  };
+  window.fxFabSignIn=function(btn){ btn.disabled=true; btn.textContent='Abrindo o navegador…'; call('fab_sign_in',{},function(){ btn.disabled=false; btn.textContent='Entrar na Fab'; }); };
+  window.fxSaveToken=function(){
+    var v=(el('fx-token-input').value||'').trim(), m=el('fx-token-msg');
+    if(!v){ m.className='fx-msg err'; m.textContent='Cole o token antes de salvar.'; return; }
+    if(!(window.ue&&window.ue.bridge&&window.ue.bridge.setkimodotoken)){ m.className='fx-msg err'; m.textContent='Abra esta tela dentro do editor para salvar.'; return; }
+    m.className='fx-msg'; m.textContent='Salvando…';
+    window.ue.bridge.setkimodotoken(v);
+  };
+  window.onKimodoTokenSaved=function(ok,err){
+    var m=el('fx-token-msg'); if(!m) return;
+    if(ok){ el('fx-token-input').value=''; m.className='fx-msg ok'; m.textContent='Token salvo.'; fxRefresh(); }
+    else { m.className='fx-msg err'; m.textContent=err||'Não foi possível salvar.'; }
+  };
+})();
+</script>
+
     <div class="section" id="sec-info">
-      <div class="ax-about"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="axg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs><path d="M21 78 L49 22 M79 78 L51 22" stroke="url(#axg2)" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M22 74 A36 36 0 0 0 78 74" stroke="url(#axg2)" stroke-width="6.5" stroke-linecap="round" fill="none"/><circle cx="50" cy="60" r="6" fill="#fff"/></svg><div><div class="n">Axivor <b>AI</b></div><div class="s">Copiloto de engenharia para Unreal Engine 5.8. Architect, Project Scanner, Crew multi-agente, ferramentas de geração e um servidor MCP integrados ao editor.</div><div class="chips"><span class="ax-chip"><span class="dot"></span>Unreal Engine 5.8</span><span class="ax-chip"><span class="dot"></span>Editor plugin</span><span class="ax-chip"><span class="dot"></span>MCP ready</span></div></div></div>
+      <div class="ax-about"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="axg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs><path d="M21 78 L49 22 M79 78 L51 22" stroke="url(#axg2)" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M22 74 A36 36 0 0 0 78 74" stroke="url(#axg2)" stroke-width="6.5" stroke-linecap="round" fill="none"/><circle cx="50" cy="60" r="6" fill="#fff"/></svg><div><div class="n">Axivor <b>AI</b></div><div class="s">Copiloto de engenharia para Unreal Engine 5.9. Architect, Project Scanner, Crew multi-agente, ferramentas de geração e um servidor MCP integrados ao editor.</div><div class="chips"><span class="ax-chip"><span class="dot"></span>Unreal Engine 5.9</span><span class="ax-chip"><span class="dot"></span>Editor plugin</span><span class="ax-chip"><span class="dot"></span>MCP ready</span></div></div></div>
       <div class="card">
         <div class="card-label" data-i18n="s_info_plugin_label">Plugin</div>
         <div id="info-plugin-name" style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:2px">—</div>
@@ -1711,12 +2068,12 @@ function _icon(id, size) {
         <div class="card-label">Modo Turbo</div>
         <div class="ax-turbo-hero">
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
-          <div><div class="t">Autonomia total no projeto</div><div class="d">A IA executa sem pedir confirmação: operações destrutivas, edições de agentes CLI, servidores MCP externos e todos os toolsets nativos do UE 5.8 (cena, atores, materiais, UMG, PCG, Niagara, GAS, física, testes, plugins, config…).</div></div>
+          <div><div class="t">Autonomia total no projeto</div><div class="d">A IA executa sem pedir confirmação: operações destrutivas, edições de agentes CLI, servidores MCP externos e todos os toolsets nativos do UE 5.9 (cena, atores, materiais, UMG, PCG, Niagara, GAS, física, testes, plugins, config…).</div></div>
         </div>
         <div class="ax-turbo-list">
           <div>Sem confirmação para delete / clear / move</div>
           <div>Agentes (Claude Code, Codex…) em modo bypass</div>
-          <div>Toolsets nativos do UE 5.8 liberados (umbrella <b>engine</b>)</div>
+          <div>Toolsets nativos do UE 5.9 liberados (umbrella <b>engine</b>)</div>
           <div>Ferramentas MCP externas sem prompt</div>
         </div>
         <div class="toggle-row">
@@ -1724,7 +2081,7 @@ function _icon(id, size) {
           <div class="tgl" id="tgl-turbo-mode" onclick="toggleToolSetting('tgl-turbo-mode')"></div>
         </div>
         <div class="toggle-row">
-          <div class="toggle-info"><div class="toggle-name">Rede de segurança: File Sandbox (UE 5.8)</div><div class="toggle-desc">Ao abrir o editor, entra no sandbox <b>AxivorAI</b>: tudo que a IA grava fica capturado até você clicar em Aplicar ou Descartar na barra de status.</div></div>
+          <div class="toggle-info"><div class="toggle-name">Rede de segurança: File Sandbox (UE 5.9)</div><div class="toggle-desc">Ao abrir o editor, entra no sandbox <b>AxivorAI</b>: tudo que a IA grava fica capturado até você clicar em Aplicar ou Descartar na barra de status.</div></div>
           <div class="tgl" id="tgl-turbo-sandbox" onclick="toggleToolSetting('tgl-turbo-sandbox')"></div>
         </div>
         <div class="ax-turbo-warn">Use com controle de versão. Em Turbo a IA pode apagar, mover e reescrever assets, código e configurações sem perguntar. Requer reiniciar o editor após ativar (carrega os plugins Toolset Registry, All Toolsets e File Sandbox).</div>
@@ -2495,7 +2852,7 @@ function saveAppearance(){
   var den=active?active.id.replace('density-',''):'normal';
   var themeActive=document.querySelector('#theme-seg .seg-btn.active');
   var theme=themeActive?themeActive.id.replace('theme-',''):'dark';
-  var accentHex=(document.getElementById('accent-hex')||{}).value||'#8b7cf6';
+  var accentHex=(document.getElementById('accent-hex')||{}).value||'#d8a548';
   var codeFont=(document.getElementById('code-font-family')||{}).value||'Consolas';
   var uiFont=(document.getElementById('ui-font-family')||{}).value||'System Default';
   var uiFontSize=parseFloat((document.getElementById('ui-font-size')||{}).value||13);
@@ -2580,7 +2937,7 @@ function applyAppearanceLocal(){
   var scale=uiFontSize/13;
   if(isFinite(scale)&&scale>0) root.style.setProperty('--ui-zoom', scale);
   // Accent (compute dim/hover from hex)
-  var accentHex=(document.getElementById('accent-hex')||{}).value||'#8b7cf6';
+  var accentHex=(document.getElementById('accent-hex')||{}).value||'#d8a548';
   if(/^#[0-9A-Fa-f]{6}$/.test(accentHex)){
     var ar=parseInt(accentHex.slice(1,3),16),ag=parseInt(accentHex.slice(3,5),16),ab=parseInt(accentHex.slice(5,7),16);
     var hover='#'+[ar,ag,ab].map(function(c){return ('0'+Math.min(255,c+18).toString(16)).slice(-2);}).join('');
@@ -2665,7 +3022,7 @@ function initAppearance(data){
   var fs=app.chatFontSize||13.5;
   var den=app.chatDensity||'normal';
   var theme=app.colorTheme||'dark';
-  var accent=app.accentColor||'#8b7cf6';
+  var accent=app.accentColor||'#d8a548';
   var codeFont=app.codeFontFamily||'Consolas';
   var uiFont=app.uiFontFamily||'System Default';
   var uiFontSize=app.uiFontSize||13;
@@ -2910,6 +3267,7 @@ function initSettings(data){
 function populateModelDropdowns(lists){
   // Provider dropdowns with modern fallback guarantees
   var fallbackModels = {
+    'claude': ['claude-sonnet-5-5', 'claude-opus-5-5', 'claude-haiku-5-5', 'claude-fable-5-1', 'claude-opus-4-6', 'claude-sonnet-4-6', 'claude-haiku-4-5-20251001'],
     'openai': ['gpt-5.5', 'gpt-5.5-pro', 'gpt-6-astra', 'gpt-6-sol', 'gpt-6-luna', 'gpt-6', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano', 'gpt-5.2', 'gpt-4.1', 'gpt-4.1-mini', 'o3', 'o3-pro', 'o3-mini', 'o4-mini', 'o1', 'o1-mini', 'gpt-4o', 'gpt-4o-mini'],
     'gemini': ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.1-pro', 'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-1.5-pro', 'gemini-1.5-flash']
   };
@@ -3020,6 +3378,7 @@ function showSection(name,btn){
   document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
   document.getElementById('sec-'+name).classList.add('active');
   if(btn) btn.classList.add('active');
+  if(name==='studio' && window.fxRefresh) window.fxRefresh();
   if(name==='voice') populateVoiceSection(D.voice||{});
   if(name==='prefs') populatePrefsSection(D.preferences||{});
   if(name==='sc') { bridgeGit('checkAccess'); }
@@ -4243,13 +4602,23 @@ function _acpAuthHtml(a){
   var refreshBtn='<button type="button" class="btn btn-ghost btn-sm" title="Verificar a conexão de novo" onclick="acpAuthRefresh(\''+idEsc+'\')">Atualizar</button>';
   if(!s||s.busy==='probe'){
     cls='busy'; title='Verificando conexão…';
+    if(s&&s.busyStage==='starting') sub='Iniciando o agente; pode levar até um minuto.';
   } else if(s.busy==='login'){
-    cls='busy'; title='Aguardando login…';
-    sub='Conclua no navegador ou na janela que abriu.'
-       +(s.loginUrl?' <a onclick="acpAuthOpenUrl(\''+idEsc+'\')">Abrir página de login</a>':'');
-    btns='<button type="button" class="btn btn-ghost btn-sm" onclick="acpAuthCancel(\''+idEsc+'\')">Cancelar</button>';
+    cls='busy';
+    if(s.busyStage==='starting'){
+      title='Iniciando o agente…';
+      sub='Pode levar até um minuto. Depois disso, o login abre no navegador.';
+    } else {
+      title='Aguardando login…';
+      sub=s.loginUrl?'Conclua no navegador. Se ele não abriu, use o botão ao lado.':'Conclua no navegador ou na janela que abriu.';
+    }
+    btns=(s.loginUrl?'<button type="button" class="btn btn-primary btn-sm" onclick="acpAuthOpenUrl(\''+idEsc+'\')">Abrir página de login</button>':'')
+        +'<button type="button" class="btn btn-ghost btn-sm" onclick="acpAuthCancel(\''+idEsc+'\')">Cancelar</button>';
   } else if(s.busy==='logout'){
-    cls='busy'; title='Deslogando…';
+    cls='busy';
+    title=s.busyStage==='starting'?'Iniciando o agente para deslogar…':'Deslogando…';
+    if(s.busyStage==='starting') sub='Pode levar até um minuto.';
+    btns='<button type="button" class="btn btn-ghost btn-sm" onclick="acpAuthCancel(\''+idEsc+'\')">Cancelar</button>';
   } else if(s.state==='connected'){
     cls='ok';
     title=s.email?('Conectado como '+escACP(s.email)):'Conectado';
@@ -4737,7 +5106,7 @@ function buildSlotJson(){
 }
 
 function saveSlot(){ var j=buildSlotJson(); bridge_saveslot(j); bridge_setactive(curSlot); if(D.slots&&D.slots[curSlot]) try{D.slots[curSlot]=JSON.parse(j);}catch(e){} dirtySlot=false; flash('save-msg'); updateSlotLabel(curSlot,document.getElementById('slot-name').value); }
-function clearSlot(){ bridge_saveslot(JSON.stringify({index:curSlot,name:'',provider:'Free',apiKey:'',geminiModel:'gemini-2.5-flash',openAIModel:'gpt-5-mini-2025-08-07',claudeModel:'claude-sonnet-4-6',deepseekModel:'deepseek-v4-flash',customBaseURL:'',customModelName:'',customParams:'',textureGen:{apiKey:'',endpoint:''},meshGen:{apiKey:''}})); if(D.slots) D.slots[curSlot]={index:curSlot,provider:'Free'}; populateSlot(curSlot); }
+function clearSlot(){ bridge_saveslot(JSON.stringify({index:curSlot,name:'',provider:'Free',apiKey:'',geminiModel:'gemini-2.5-flash',openAIModel:'gpt-5-mini-2025-08-07',claudeModel:'claude-sonnet-5-5',deepseekModel:'deepseek-v4-flash',customBaseURL:'',customModelName:'',customParams:'',textureGen:{apiKey:'',endpoint:''},meshGen:{apiKey:''}})); if(D.slots) D.slots[curSlot]={index:curSlot,provider:'Free'}; populateSlot(curSlot); }
 function saveImg(){
   // Settings owns only the connection (endpoint + key); model/mode are merged in
   // by the bridge so they survive a Settings save (the hub owns them).
@@ -5201,7 +5570,7 @@ function onGitStatus(json) {
 
     if (behind > 0) {
       syncBadge.textContent = '↓ ' + behind;
-      syncBadge.style.background = 'rgba(139,124,246,.15)';
+      syncBadge.style.background = 'rgba(216,165,72,.15)';
       syncBadge.style.color = 'var(--accent)';
     } else {
       syncBadge.textContent = '↑ ' + ahead;

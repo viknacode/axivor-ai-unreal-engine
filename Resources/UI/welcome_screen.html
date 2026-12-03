@@ -12,10 +12,10 @@
 :root{
   --bg:#0a0d14;--bg2:#0f131c;--bg3:#151a25;--bg4:#1c2230;
   --hair:rgba(148,163,184,.14);--input:#0c1018;
-  --accent:#8b7cf6;--accent2:#8b7cf6;
+  --accent:#d8a548;--accent2:#d8a548;
   --text:#eef2f7;--text2:#9aa6b8;--text3:#5b6675;
   --grad:var(--accent);
-  --grad-soft:rgba(139,124,246,.14);
+  --grad-soft:rgba(216,165,72,.14);
   --font:'Segoe UI Variable Text','Segoe UI Variable','Inter','Segoe UI',system-ui,-apple-system,sans-serif;
   --font-display:'Segoe UI Variable Display','Segoe UI Variable','Inter','Segoe UI',system-ui,-apple-system,sans-serif;
 }
@@ -34,7 +34,7 @@ body{
 
 .header{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;border-bottom:1px solid var(--hair);background:rgba(15,19,28,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:sticky;top:0;z-index:10}
 .brand{display:flex;align-items:center;gap:11px}
-.brand svg{width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(139,124,246,.5))}
+.brand svg{width:30px;height:30px;filter:drop-shadow(0 0 10px rgba(216,165,72,.5))}
 .brand-name{font-family:var(--font-display);font-weight:800;font-size:15px;letter-spacing:.08em;text-transform:uppercase;line-height:1}
 .brand-name b{color:var(--accent)}
 .brand-sub{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);font-weight:600;margin-top:4px}
@@ -44,7 +44,7 @@ body{
 .lang-select{background:var(--input);border:1px solid var(--hair);color:var(--text);padding:6px 10px;border-radius:9px;font-size:11px;cursor:pointer;outline:none}
 
 .hero{padding:34px 36px 8px;text-align:center;max-width:720px;margin:0 auto}
-.hero-mark{width:84px;height:84px;margin:0 auto 16px;border-radius:26px;background:var(--grad-soft);border:1px solid rgba(139,124,246,.28);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(139,124,246,.15),0 24px 60px -24px rgba(139,124,246,.6);position:relative}
+.hero-mark{width:84px;height:84px;margin:0 auto 16px;border-radius:26px;background:var(--grad-soft);border:1px solid rgba(216,165,72,.28);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(216,165,72,.15),0 24px 60px -24px rgba(216,165,72,.6);position:relative}
 .hero-mark::after{display:none}
 .hero-mark svg{width:52px;height:52px}
 .hero h1{font-family:var(--font-display);font-size:28px;font-weight:800;letter-spacing:-.01em;line-height:1.15;margin-bottom:8px}
@@ -58,9 +58,9 @@ body{
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 6px}
 .feat{border:1px solid var(--hair);border-radius:14px;padding:14px 16px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)),var(--bg3);position:relative;overflow:hidden;transition:transform .18s cubic-bezier(.2,.8,.2,1),border-color .18s}
 .feat::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:var(--grad);opacity:0;transition:opacity .18s}
-.feat:hover{transform:translateY(-2px);border-color:rgba(139,124,246,.35)}
+.feat:hover{transform:translateY(-2px);border-color:rgba(216,165,72,.35)}
 .feat:hover::before{opacity:1}
-.feat .ic{width:32px;height:32px;border-radius:9px;background:var(--grad-soft);border:1px solid rgba(139,124,246,.22);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:10px}
+.feat .ic{width:32px;height:32px;border-radius:9px;background:var(--grad-soft);border:1px solid rgba(216,165,72,.22);display:flex;align-items:center;justify-content:center;color:var(--accent);margin-bottom:10px}
 .feat .ic svg{width:16px;height:16px}
 .feat h3{font-size:13.5px;font-weight:700;margin-bottom:3px;color:var(--text)}
 .feat p{font-size:12px;color:var(--text2);margin:0;line-height:1.5}
@@ -68,14 +68,14 @@ body{
 .buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 36px 10px;max-width:720px;margin:0 auto;width:100%}
 .buttons:empty{display:none}
 .btn{display:flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border:1px solid var(--hair);border-radius:11px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:all .15s;background:rgba(255,255,255,.03);color:var(--text);font-family:inherit}
-.btn:hover{border-color:rgba(139,124,246,.4);background:rgba(139,124,246,.08);transform:translateY(-1px)}
-.btn-primary,.btn-cyan{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 24px -12px rgba(139,124,246,.7)}
+.btn:hover{border-color:rgba(216,165,72,.4);background:rgba(216,165,72,.08);transform:translateY(-1px)}
+.btn-primary,.btn-cyan{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 10px 24px -12px rgba(216,165,72,.7)}
 .btn-primary:hover,.btn-cyan:hover{filter:brightness(1.08);background:var(--grad)}
 
 .footer{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 36px 18px;border-top:1px solid var(--hair);max-width:720px;margin-left:auto;margin-right:auto;width:100%}
 .checkbox-row{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:12px;color:var(--text2)}
 .checkbox-row input{accent-color:var(--accent);width:14px;height:14px}
-.close-btn{background:var(--grad);color:#fff;border:none;padding:9px 22px;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 10px 24px -12px rgba(139,124,246,.7)}
+.close-btn{background:var(--grad);color:#fff;border:none;padding:9px 22px;border-radius:10px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 10px 24px -12px rgba(216,165,72,.7)}
 .close-btn:hover{filter:brightness(1.08)}
 .kbd{display:inline-flex;padding:1px 6px;border-radius:5px;border:1px solid var(--hair);background:rgba(255,255,255,.04);font-family:Consolas,monospace;font-size:10.5px;color:var(--accent2)}
 
@@ -85,7 +85,7 @@ body.announcement .hero h1{font-size:22px}
 /* Custom select (prevents CEF popup crash) */
 .cs-wrap{position:relative;display:inline-block}
 .cs-display{background:var(--input);border:1px solid var(--hair);color:var(--text);padding:6px 26px 6px 10px;border-radius:9px;font-size:11px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%238b7cf6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;transition:box-shadow .2s,border-color .2s;user-select:none}
-.cs-display:hover,.cs-display.open{border-color:rgba(139,124,246,.5);box-shadow:0 0 0 3px rgba(139,124,246,.14)}
+.cs-display:hover,.cs-display.open{border-color:rgba(216,165,72,.5);box-shadow:0 0 0 3px rgba(216,165,72,.14)}
 .cs-list{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:99999;background:var(--bg3);border:1px solid var(--hair);border-radius:10px;max-height:220px;overflow-y:auto;box-shadow:0 18px 50px -20px rgba(0,0,0,.8)}
 .cs-list.open{display:block}
 .cs-item{padding:7px 10px;cursor:pointer;font-size:11px;color:var(--text2);transition:background .1s,color .1s}
@@ -96,7 +96,7 @@ body.announcement .hero h1{font-size:22px}
 <body>
 <div class="header">
   <div class="brand">
-    <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7cf6"/><stop offset="1" stop-color="#8b7cf6"/></linearGradient></defs><path d="M21 78 L49 22 M79 78 L51 22" stroke="url(#g1)" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M22 74 A36 36 0 0 0 78 74" stroke="url(#g1)" stroke-width="6.5" stroke-linecap="round" fill="none"/><circle cx="50" cy="60" r="6" fill="#fff"/></svg>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8a548"/><stop offset="1" stop-color="#d8a548"/></linearGradient></defs><path d="M21 78 L49 22 M79 78 L51 22" stroke="url(#g1)" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M22 74 A36 36 0 0 0 78 74" stroke="url(#g1)" stroke-width="6.5" stroke-linecap="round" fill="none"/><circle cx="50" cy="60" r="6" fill="#fff"/></svg>
     <div>
       <div class="brand-name">Axivor <b>AI</b><span class="version" id="version-badge">v1.0</span></div>
       <div class="brand-sub">Unreal Engine copilot</div>
@@ -130,7 +130,7 @@ body.announcement .hero h1{font-size:22px}
 </div>
 
 <div class="hero" id="hero">
-  <div class="hero-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7cf6"/><stop offset="1" stop-color="#8b7cf6"/></linearGradient></defs><path d="M21 78 L49 22 M79 78 L51 22" stroke="url(#g2)" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M22 74 A36 36 0 0 0 78 74" stroke="url(#g2)" stroke-width="6.5" stroke-linecap="round" fill="none"/><circle cx="50" cy="60" r="6" fill="#fff"/></svg></div>
+  <div class="hero-mark"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8a548"/><stop offset="1" stop-color="#d8a548"/></linearGradient></defs><path d="M21 78 L49 22 M79 78 L51 22" stroke="url(#g2)" stroke-width="15" stroke-linecap="round" fill="none"/><path d="M22 74 A36 36 0 0 0 78 74" stroke="url(#g2)" stroke-width="6.5" stroke-linecap="round" fill="none"/><circle cx="50" cy="60" r="6" fill="#fff"/></svg></div>
   <h1 id="hero-title">Bem-vindo ao <b>Axivor AI</b></h1>
   <p class="lead" id="hero-lead">Seu copiloto de engenharia dentro do Unreal Engine.</p>
 </div>

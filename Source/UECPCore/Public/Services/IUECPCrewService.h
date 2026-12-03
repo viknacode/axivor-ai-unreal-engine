@@ -109,6 +109,14 @@ public:
 
 	virtual bool ShouldAutoApproveDestructiveForChat(const FString& ) const { return false; }
 
+	// Sub-agents: background workers an agent spawns from its chat (`agents` tools).
+	// JSON array, newest first: [{agent_id,name,state,access,chat_id,parent_chat_id,elapsed_s,task,report_preview}]
+	// 0 = a normal chat someone is watching; 1 = unattended read-only worker; 2 = unattended, may edit but
+	// not destroy; 3 = unattended with full access. Unattended chats must never wait for a click.
+	virtual int32 GetUnattendedAccessForChat(const FString& ) const { return 0; }
+	virtual FString GetSubAgentsStateJson() const { return TEXT("[]"); }
+	virtual FSimpleMulticastDelegate& OnSubAgentsChanged() { static FSimpleMulticastDelegate Unused; return Unused; }
+
 	virtual bool ExportTemplate(const FString& TemplateId, FString& OutJson) const = 0;
 
 	virtual FString ImportTemplate(const FString& Json) = 0;

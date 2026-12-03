@@ -29,6 +29,9 @@
 #include "UnrealEdMisc.h"
 #include "UIConfigManager.h"
 #include "Dom/JsonObject.h"
+#include "UObject/UnrealType.h"
+#include "Serialization/JsonReader.h"
+#include "Services/IUECPToolDispatcher.h"
 #include "Serialization/JsonSerializer.h"
 #include "Serialization/JsonWriter.h"
 #include "SWebBrowser.h"
@@ -498,7 +501,7 @@ FString UUECPSettingsBridge::LoadAllSettings()
 			bAutoContrast = true;
 		A->SetNumberField(TEXT("chatFontSize"), FSStr.IsEmpty()       ? 13.5         : FCString::Atof(*FSStr));
 		A->SetStringField(TEXT("chatDensity"),  Density.IsEmpty()     ? TEXT("normal") : Density);
-		A->SetStringField(TEXT("accentColor"),  AccentColor.IsEmpty() ? TEXT("#8b7cf6") : AccentColor);
+		A->SetStringField(TEXT("accentColor"),  AccentColor.IsEmpty() ? TEXT("#d8a548") : AccentColor);
 		A->SetStringField(TEXT("colorTheme"),   ColorTheme.IsEmpty()  ? TEXT("dark")   : ColorTheme);
 		A->SetStringField(TEXT("codeFontFamily"), CodeFontFamily.IsEmpty() ? TEXT("System Default") : CodeFontFamily);
 		A->SetNumberField(TEXT("uiFontSize"),    UiFontSizeStr.IsEmpty() ? 13.0 : FCString::Atof(*UiFontSizeStr));
@@ -2292,6 +2295,102 @@ static FString ACPEscJs(const FString& In)
 	return In.Replace(TEXT("\\"), TEXT("\\\\")).Replace(TEXT("\""), TEXT("\\\""));
 }
 
+namespace
+{
+	FString StudioJsString(const FString& In)
+	{
+		FString Out = In;
+		Out.ReplaceInline(TEXT("\\"), TEXT("\\\\"));
+		Out.ReplaceInline(TEXT("'"), TEXT("\'"));
+		Out.ReplaceInline(TEXT("\r"), TEXT(""));
+		Out.ReplaceInline(TEXT("\n"), TEXT("\n"));
+		Out.ReplaceInline(TEXT("\u2028"), TEXT(" "));
+		Out.ReplaceInline(TEXT("\u2029"), TEXT(" "));
+		return Out;
+	}
+}
+
+void UUECPSettingsBridge::RunStudioTool(const FString& ToolName, const FString& ArgsJson, const FString& CallbackId)
+{
+	auto Browser = BrowserRef.Pin();
+	if (!Browser.IsValid() || !IUECPCoreModule::IsAvailable()) return;
+
+	// The settings page may only run these: status reads, setup, and Fab sign-in.
+	static const TSet<FString> Allowed = {
+		TEXT("animgen_status"), TEXT("animgen_setup"), TEXT("animgen_configure"),
+		TEXT("ue59_feature_status"), TEXT("ue59_enable_preset"), TEXT("ue59_mcp_status"),
+		TEXT("engine_list_toolsets"), TEXT("engine_mcp_server"), TEXT("fab_sign_in")
+	};
+
+	FString ResultJson;
+	if (!Allowed.Contains(ToolName))
+	{
+		ResultJson = TEXT("{\"success\":false,\"error\":\"Tool not available from Settings.\"}");
+	}
+	else
+	{
+		TSharedPtr<FJsonObject> Args;
+		const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(ArgsJson.IsEmpty() ? FString(TEXT("{}")) : ArgsJson);
+		if (!FJsonSerializer::Deserialize(Reader, Args) || !Args.IsValid()) Args = MakeShared<FJsonObject>();
+
+		IUECPToolDispatcher& D = IUECPCoreModule::Get().GetToolDispatcher();
+		if (!D.IsRegistered(FName(*ToolName)))
+		{
+			ResultJson = TEXT("{\"success\":false,\"error\":\"This needs the 'Unreal 5.9 Agentic Pack' and 'Native Toolsets' extensions. Turn them on in Extensions.\"}");
+		}
+		else
+		{
+			const FUECPToolResult R = D.ExecuteFromArgs(FName(*ToolName), Args);
+			if (R.bSuccess && !R.ResultJson.IsEmpty())
+			{
+				ResultJson = R.ResultJson;
+			}
+			else
+			{
+				TSharedRef<FJsonObject> Err = MakeShared<FJsonObject>();
+				Err->SetBoolField(TEXT("success"), false);
+				Err->SetStringField(TEXT("error"), R.ErrorMessage.IsEmpty() ? FString(TEXT("The tool returned nothing.")) : R.ErrorMessage);
+				const TSharedRef<TJsonWriter<TCHAR, TCondensedJsonPrintPolicy<TCHAR>>> W =
+					TJsonWriterFactory<TCHAR, TCondensedJsonPrintPolicy<TCHAR>>::Create(&ResultJson);
+				FJsonSerializer::Serialize(Err, W); W->Close();
+			}
+		}
+	}
+
+	Browser->ExecuteJavascript(FString::Printf(
+		TEXT("if(window.onStudioToolResult)window.onStudioToolResult('%s','%s');"),
+		*StudioJsString(CallbackId), *StudioJsString(ResultJson)));
+}
+
+void UUECPSettingsBridge::SetKimodoToken(const FString& Token)
+{
+	auto Browser = BrowserRef.Pin();
+	FString Error;
+	UClass* Cls = FindObject<UClass>(nullptr, TEXT("/Script/Kimodo.KimodoSettings"));
+	UObject* Settings = Cls ? Cls->GetDefaultObject() : nullptr;
+	const FStrProperty* Prop = Settings ? CastField<FStrProperty>(Cls->FindPropertyByName(TEXT("HuggingFaceToken"))) : nullptr;
+	if (!Prop)
+	{
+		Error = TEXT("Kimodo is not loaded yet. Turn on the animation plugins and restart the editor, then save the token.");
+	}
+	else
+	{
+		Prop->SetPropertyValue_InContainer(Settings, Token.TrimStartAndEnd());
+		Settings->SaveConfig();
+	}
+	if (Browser.IsValid())
+	{
+		Browser->ExecuteJavascript(FString::Printf(
+			TEXT("if(window.onKimodoTokenSaved)window.onKimodoTokenSaved(%s,'%s');"),
+			Error.IsEmpty() ? TEXT("true") : TEXT("false"), *StudioJsString(Error)));
+	}
+}
+
+void UUECPSettingsBridge::RestartEditorForStudio()
+{
+	FUnrealEdMisc::Get().RestartEditor(false);
+}
+
 void UUECPSettingsBridge::RequestMcpStatus()
 {
 	auto Browser = BrowserRef.Pin();
@@ -3051,6 +3150,7 @@ void UUECPSettingsBridge::PushACPAuthStatus(const FString& AgentId)
 		Status->State == EUECPACPAuthState::Connected ? TEXT("connected")
 		: Status->State == EUECPACPAuthState::Disconnected ? TEXT("disconnected") : TEXT("unknown"));
 	Root->SetStringField(TEXT("busy"),     Status->BusyOp);
+	Root->SetStringField(TEXT("busyStage"), Status->BusyStage);
 	Root->SetStringField(TEXT("email"),    Status->Email);
 	Root->SetStringField(TEXT("plan"),     Status->Plan);
 	Root->SetStringField(TEXT("error"),    Status->Error);
